@@ -3,39 +3,663 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The personal website of shadyrobin237.">
-  <title>shadyrobin237 — Home</title>
+  <meta name="theme-color" content="#f8f5ed">
+  <title>shadyrobin237 | Engineering projects</title>
+  <meta name="description" content="An engineering student’s portfolio of design challenges, decisions, tests and lessons learned.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23093739'/%3E%3Cpath d='M16 4V28M4 16H28M8 8L24 24M24 8L8 24' stroke='%23f8f5ed' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23cf582f'/%3E%3C/svg%3E">
+  <!--
+    PORTFOLIO EDITING GUIDE
+    Search for EDIT in the body below. Each project is one <details> block.
+    Replace bracketed prompts with your own words. Duplicate a block to add work.
+    The two cover drawings are decorative studies. Replace a cover SVG with
+    <img src="data:image/..." alt="Description of your work"> to embed a photo.
+    No build step, web fonts, JavaScript libraries or external assets are needed.
+  -->
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #f3f0e8; color: #20322c; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-    a { color: inherit; }
-    .shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; border-bottom: 1px solid #c8d0c5; }
-    .brand { font-weight: 750; text-decoration: none; letter-spacing: -.03em; }
-    .nav { font-size: .9rem; font-weight: 700; }
-    main { padding: clamp(70px, 12vw, 140px) 0; max-width: 860px; }
-    .eyebrow { color: #537968; font-size: .75rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
-    h1 { font: 400 clamp(3rem, 7vw, 6.5rem)/1 Georgia, serif; letter-spacing: -.055em; margin: 24px 0; overflow-wrap: anywhere; }
-    h1 span { color: #537968; }
-    .intro { max-width: 510px; color: #52655c; font-size: 1.2rem; line-height: 1.6; }
-    .button { display: inline-block; margin-top: 24px; padding: 15px 22px; border-radius: 999px; background: #203e35; color: white; font-weight: 700; text-decoration: none; }
-    .button:hover, .button:focus-visible { background: #426a58; }
-    footer { border-top: 1px solid #c8d0c5; padding: 24px 0; color: #52655c; font-size: .85rem; }
+    :root {
+      --paper:#f8f5ed;
+      --ink:#103c3c;
+      --body:#405754;
+      --rust:#b74725;
+      --line:#b9beb1;
+      --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+      --serif:"Times New Roman",Times,serif;
+      --sans:"Segoe UI",Arial,sans-serif;
+      --width: min(87%, 1312px);
+    }
+    * {box-sizing:border-box}
+    html {scroll-behavior:smooth;scroll-padding-top:24px}
+    body {margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 var(--sans)}
+    body::after {
+      content:"";position:fixed;inset:0;z-index:3;opacity:.052;pointer-events:none;
+      background:url("data:image/svg+xml,%3Csvg viewBox='0 0 165 165' width='165' height='165' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.9' d='M0 0h165v165H0z'/%3E%3C/svg%3E");
+    }
+    h1,h2,h3,p,figure,dl,dd {margin:0}
+    h1,h2,h3 {font-family:var(--serif);font-weight:400;line-height:1.03;letter-spacing:-.045em}
+    a,button {color:inherit;text-decoration:none}
+    button {font:inherit;cursor:pointer;padding:0;border:0;background:none}
+    [hidden]{display:none!important}
+    svg,img {display:block;max-width:100%}
+    a,button,summary {touch-action:manipulation}
+    :focus-visible {outline:3px solid var(--rust);outline-offset:5px}
+    ::selection {background:#f3ceb8;color:#0b3435}
+    .wrap {width:var(--width);margin-inline:auto}
+    .skip {position:absolute;left:3%;top:-120px;padding:.7rem 1rem;background:var(--ink);color:white;z-index:5}
+    .skip:focus {top:8px}
+    .row,.brand,.action,.caption,.control,.title,.kicker,.back {display:flex;align-items:center}
+    .row,.caption,.title {justify-content:space-between}
+    .mast {height:90px;border-bottom:1px solid var(--line)}
+    .brand {gap:12px;font:bold 25px/1 var(--serif);letter-spacing:-.04em}
+    .brand svg {width:38px;height:38px;color:var(--rust)}
+    nav {display:flex;align-items:center;gap:clamp(22px,3.1vw,56px);font-weight:500;font-size:.96rem}
+    nav a,.back {position:relative;padding:10px 0}
+    nav a::after,.back::after {position:absolute;bottom:5px;left:0;content:"";width:0;height:1px;background:var(--rust);transition:width .22s}
+    nav a:hover::after,.back:hover::after {width:100%}
+    .hero {display:grid;grid-template-columns:51% 49%;align-items:center;padding:clamp(36px,3.4vw,60px) 0 clamp(40px,3.6vw,66px)}
+    .intro {min-width:0;position:relative;z-index:1}
+    .kicker,.caption,.index,dt,.tag {
+      font:600 .77rem/1.35 var(--mono);letter-spacing:.11em;text-transform:uppercase
+    }
+    .kicker,.index,dt,.tag {color:var(--rust)}
+    .kicker {gap:13px;margin-bottom:clamp(18px,1.8vw,28px)}
+    .kicker::before {content:"";width:36px;height:2px;background:currentColor}
+    h1 {font-size:clamp(4rem,7.87vw,119px);letter-spacing:-.052em;line-height:.94;margin-left:-.04em}
+    h1 em {font-weight:400;color:var(--rust);letter-spacing:-.057em}
+    .headline {display:block}
+    @media(max-height:820px) and (min-width:1051px){
+      .hero {padding:30px 0 36px}
+      .mast {height:76px}
+    }
+    .intro p {font-size:clamp(1.06rem,1.38vw,1.28rem);line-height:1.57;color:var(--body);max-width:24em;margin:clamp(20px,2vw,32px) 0 clamp(26px,2.4vw,40px);text-wrap:pretty}
+    .action {width:fit-content;gap:24px;padding:0 23px;height:53px;background:var(--ink);color:var(--paper);border-radius:5px;font-weight:600;font-size:.97rem;transition:background .2s}
+    .action:hover {background:#1c5553}
+    .icon {width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+    .action:hover .icon {transform:translateY(3px)}
+    .plate {position:relative;min-width:0}
+    .drawing {width:100%;overflow:visible;color:var(--ink)}
+    .caption {margin:4px 2.4% 0;font-weight:500;letter-spacing:.075em;font-size:.72rem;gap:5px}
+    .caption b {font-weight:600;color:var(--rust);margin-right:10px}
+    .control {gap:9px;min-height:42px;font:500 .92rem/1.3 var(--sans);text-transform:none;letter-spacing:0}
+    .control:hover,.back:hover,nav a:hover {color:var(--rust)}
+    .spin .icon {width:30px;height:30px;border:1px solid;border-radius:100%;padding:7px;fill:currentColor;stroke:none}
+    .spin[data-active="true"] .icon {color:var(--rust)}
+    .spin[data-active="false"] .stop,.spin[data-active="true"] .play {display:none}
+    #rotating {transform-origin:0 0}
+    #rotating.on {animation:turn 9s linear infinite}
+    #rotating.paused {animation-play-state:paused}
+    @keyframes turn {to{transform:rotate(360deg)}}
+    section,.footer {border-top:1px solid var(--line)}
+    .work {padding:clamp(35px,3vw,52px) 0 clamp(58px,6vw,100px)}
+    h2 {font-size:clamp(2.75rem,4.55vw,4.5rem)}
+    .section-head {margin-bottom:clamp(25px,2.4vw,41px)}
+    .section-head button {align-self:end;margin-bottom:1px;gap:12px}
+    .section-head .icon {width:17px;height:17px}
+    .projects {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,3vw,50px);align-items:start}
+    details {min-width:0;overflow-wrap:anywhere}
+    summary {display:block;list-style:none;cursor:pointer}
+    summary::-webkit-details-marker {display:none}
+    .cover {display:block;position:relative;overflow:hidden;isolation:isolate;background-color:#e9ede6;border:1px solid #cbd2c8;border-radius:5px;color:#15494b}
+    .cover.warm {background-color:#f1e8da;border-color:#dad0be;color:#983c21}
+    .cover::before {content:"";position:absolute;inset:0;z-index:-1;opacity:.08;background-image:linear-gradient(currentColor 1px,transparent 1px),linear-gradient(90deg,currentColor 1px,transparent 1px);background-size:24px 24px;background-position:center}
+    .cover img,.cover svg {width:100%;aspect-ratio:2.05;object-fit:cover;transition:transform .5s ease}
+    .index {position:absolute;left:4%;top:7%;color:inherit;z-index:1;letter-spacing:.07em}
+    .title {gap:16px;padding:22px 0 18px;border-bottom:1px solid var(--line)}
+    h3 {font-size:clamp(1.98rem,2.8vw,3rem);letter-spacing:-.038em}
+    .toggle {width:39px;height:39px;border:1px solid #96a6a1;display:grid;place-items:center;flex:none;border-radius:50%;transition:background .2s,color .2s}
+    .toggle .icon {stroke-width:1.35}
+    details[open] .toggle .icon {transform:rotate(45deg)}
+    @media(hover:hover) {
+      summary:hover .cover :is(svg,img) {transform:scale(1.035)}
+      summary:hover .toggle {background:var(--ink);color:var(--paper);border-color:var(--ink)}
+    }
+    dl {padding-top:2px}
+    dl div {display:grid;grid-template-columns:24% auto;gap:10px;padding:20px 0;border-bottom:1px solid #d2d4c9}
+    dt {font-size:.75rem;padding-top:.35em}
+    dd,.about p {color:var(--body);text-wrap:pretty}
+    .about {display:grid;grid-template-columns:1fr 1fr;gap:3vw;padding:clamp(48px,5.7vw,94px) 0}
+    .about p {font-size:clamp(1.08rem,1.4vw,1.3rem);max-width:31em}
+    .about a {text-decoration:underline;text-underline-offset:4px}
+    .footer {padding:22px 0 30px}
+    .back {gap:10px;font-size:.93rem}
+    .back .icon {transform:rotate(180deg);width:17px}
+    .tag {color:var(--body);font-size:.72rem}
+    @media(max-width:1050px) {
+      :root {--width:90%}
+      .mast {height:78px}
+      .intro p {max-width:92%;font-size:1.02rem}
+      .kicker {font-size:.71rem}
+      .caption {font-size:.63rem}
+      .caption b {margin-right:5px}
+      dl div {grid-template-columns:1fr;gap:8px}
+    }
+    @media(max-width:800px) {
+      :root {--width:min(89%,600px)}
+      .hero {grid-template-columns:1fr;gap:30px;padding:48px 0 36px}
+      h1 {font-size:clamp(3rem,14.8vw,98px);line-height:.98}
+      .intro p {max-width:26em;font-size:1.11rem;margin:22px 0 26px}
+      .plate {width:100%;max-width:525px;justify-self:center}
+      .caption {font-size:.68rem}
+      .projects,.about {grid-template-columns:1fr}
+      .about {gap:24px}
+      dl div {grid-template-columns:24% auto;gap:10px}
+      .brand {font-size:22px;gap:8px}
+      .brand svg {width:33px;height:33px}
+      nav {font-size:.9rem}
+      .title {padding:18px 0}
+    }
+    @media(max-width:530px) {
+      .mast {height:70px}
+      .brand {font-size:20px}
+      .brand svg {width:29px;height:29px}
+      nav {gap:17px;font-size:.85rem}
+      .hero {padding-top:40px;gap:34px;padding-bottom:24px}
+      .intro p {font-size:1.02rem;margin:18px 0 23px}
+      .kicker {font-size:.65rem;gap:9px}
+      .kicker::before {width:25px}
+      .action {height:48px;padding:0 19px;font-size:.92rem;gap:20px}
+      .control {font-size:.84rem;gap:7px}
+      .caption {font-size:.61rem;margin-top:3px}
+      .spin .icon {width:26px;height:26px;padding:6px}
+      .work {padding-top:28px}
+      h2 {font-size:clamp(2rem,9.6vw,2.9rem)}
+      .section-head button {align-self:center;gap:6px}
+      .section-head {margin-bottom:21px}
+      dl div {grid-template-columns:1fr;gap:6px;padding:16px 0}
+      .tag {font-size:.62rem;letter-spacing:.05em}
+      .index {font-size:.62rem}
+    }
+    @media(max-width:390px) {
+      .brand {font-size:18px;gap:5px}
+      nav {gap:12px;font-size:.78rem}
+      .brand svg {width:25px;height:25px}
+      .caption {letter-spacing:.02em}
+      .control {font-size:.79rem}
+      .section-head .icon {display:none}
+      .footer .tag {font-size:.58rem}
+    }
+    @media(prefers-reduced-motion:reduce) {
+      html {scroll-behavior:auto}
+      *,*::after {transition:none!important}
+    }
+    @media print {
+      :root {--width:100%}
+      body {background:white;font-size:10pt}
+      nav,.action,body::after,.control,.toggle,.back,.skip {display:none!important}
+      .mast {height:52px}
+      .hero {grid-template-columns:55% 45%;padding:22px 0}
+      h1 {font-size:45pt}
+      .intro p {font-size:11pt;margin:14px 0 0}
+      .caption {font-size:8pt}
+      .work,.about {padding:20px 0}
+      .projects {grid-template-columns:1fr;gap:18px}
+      .section-head {margin-bottom:15px}
+      h2 {font-size:26pt}
+      .cover {display:none}
+      h3 {font-size:20pt}
+      .title {padding:8px 0}
+      details {break-inside:avoid}
+      details::details-content {content-visibility:visible}
+      dl div {grid-template-columns:23% auto;padding:7px 0}
+      .about {grid-template-columns:25% auto;break-inside:avoid}
+      .about p {font-size:11pt}
+    }
   </style>
 </head>
-<body>
-  <div class="shell">
-    <header>
-      <a class="brand" href="./">shadyrobin237</a>
-      <a class="nav" href="https://github.com/shadyrobin237">GitHub ↗</a>
-    </header>
-    <main>
-      <p class="eyebrow">A personal space on the web</p>
-      <h1>Hello, I'm <span>shadyrobin237.</span></h1>
-      <p class="intro">Welcome to my corner of the internet. A little space of my own, with room to grow.</p>
-      <a class="button" href="https://github.com/shadyrobin237">Find me on GitHub ↗</a>
-    </main>
-    <footer>© shadyrobin237 · Thanks for stopping by.</footer>
-  </div>
+<body id="top">
+  <a class="skip" href="#work">Skip to selected work</a>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="arrow" d="M12 3v17m-7-7 7 7 7-7"/>
+      <path id="plus" d="M3 12h18M12 3v18"/>
+      <path id="fin" d="M-3-5C-9-9-9-15-8-18Q-5-19.6-1-20C-4-14-3-10-.7-6Z"/>
+    </defs>
+  </svg>
+  <header class="wrap mast row">
+    <!-- EDIT identity here, in the page title, and in About. -->
+    <a class="brand" href="#top" aria-label="shadyrobin237, home">
+      <svg viewBox="-21 -21 42 42" fill="currentColor" aria-hidden="true">
+        <use href="#fin" transform="rotate(0)"/>
+        <use href="#fin" transform="rotate(30)"/>
+        <use href="#fin" transform="rotate(60)"/>
+        <use href="#fin" transform="rotate(90)"/>
+        <use href="#fin" transform="rotate(120)"/>
+        <use href="#fin" transform="rotate(150)"/>
+        <use href="#fin" transform="rotate(180)"/>
+        <use href="#fin" transform="rotate(210)"/>
+        <use href="#fin" transform="rotate(240)"/>
+        <use href="#fin" transform="rotate(270)"/>
+        <use href="#fin" transform="rotate(300)"/>
+        <use href="#fin" transform="rotate(330)"/>
+        <circle r="3.6"/>
+      </svg>
+      shadyrobin237
+    </a>
+    <nav aria-label="Main">
+      <a href="#work">Selected work</a>
+      <a href="#about">About</a>
+      <!-- Optional résumé link. Add your own URL and uncomment.
+      <a href="YOUR_RESUME_URL">Résumé ↗</a>
+      -->
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="intro">
+        <!-- EDIT introduction -->
+        <div class="kicker">Engineering student portfolio</div>
+        <h1>Ideas,<span class="headline">made <em>tangible.</em></span></h1>
+        <p>I’m an engineering student interested in how things work, how they fail, and how to make them better.</p>
+        <a href="#work" class="action">Explore the work <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <figure class="plate">
+        <!-- Original diagram. The repeated blade, hub and bolt circle turn together. -->
+        <svg class="drawing" viewBox="0 0 600 490" role="img" aria-labelledby="fig-title fig-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="fig-title">Fan rotor, front elevation</title>
+          <desc id="fig-desc">Twenty curved blades sweep around a central hub. A drafting grid, centerlines and dimension arrows mark the rotor’s diameter and a 42 degree angle.</desc>
+          <defs>
+            <pattern id="squares" width="22" height="22" patternUnits="userSpaceOnUse">
+              <path d="M22 0H0V22" fill="none" stroke="#426865" stroke-width=".8" opacity=".29"/>
+            </pattern>
+            <pattern id="graph" width="110" height="110" patternUnits="userSpaceOnUse">
+              <rect width="110" height="110" fill="url(#squares)"/>
+              <path d="M110 0H0V110" stroke="#426865" opacity=".19" stroke-width="1" fill="none"/>
+            </pattern>
+            <radialGradient id="fade"><stop offset=".66" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+            <mask id="soft"><ellipse rx="373" ry="302" fill="url(#fade)"/></mask>
+            <linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="126" y1="-61" x2="162" y2="-8">
+              <stop stop-color="#f8f5ed"/><stop offset=".38" stop-color="#c5d5cd"/><stop offset=".78" stop-color="#668c86"/><stop offset="1" stop-color="#16474a"/>
+            </linearGradient>
+            <radialGradient id="cone" cx=".34" cy=".26" r=".8">
+              <stop stop-color="#fffdf6"/><stop offset=".66" stop-color="#dbe2d7"/><stop offset=".98" stop-color="#84a49c"/>
+            </radialGradient>
+            <g id="blade" stroke="currentColor" stroke-linejoin="round">
+              <path d="M48-8C102-14 136-35 150-106A183.7 183.7 0 0 1 175.4-54.6C146-12 112 15 49 8Z" fill="url(#metal)" stroke-width="1.65"/>
+              <g fill="none" stroke-width=".78">
+                <path opacity="0.56" d="M49 -6.69C102.82 -11.62 136.82 -33.11 152.7 -102.13"/>
+                <path opacity="0.59" d="M49 -5.41C103.62 -9.3 137.62 -31.28 155.2 -98.28"/>
+                <path opacity="0.62" d="M49 -4.17C104.39 -7.06 138.39 -29.5 157.54 -94.49"/>
+                <path opacity="0.65" d="M49 -2.97C105.14 -4.89 139.14 -27.78 159.71 -90.77"/>
+                <path opacity="0.68" d="M49 -1.82C105.86 -2.8 139.86 -26.12 161.72 -87.14"/>
+                <path opacity="0.7" d="M49 -0.71C106.56 -0.79 140.56 -24.52 163.57 -83.6"/>
+                <path opacity="0.73" d="M49 0.36C107.22 1.15 141.22 -22.99 165.28 -80.17"/>
+                <path opacity="0.75" d="M49 1.37C107.86 2.99 141.86 -21.52 166.85 -76.86"/>
+                <path opacity="0.78" d="M49 2.34C108.46 4.75 142.46 -20.13 168.28 -73.68"/>
+                <path opacity="0.8" d="M49 3.26C109.04 6.41 143.04 -18.81 169.57 -70.65"/>
+                <path opacity="0.82" d="M49 4.12C109.57 7.97 143.57 -17.58 170.74 -67.78"/>
+                <path opacity="0.84" d="M49 4.92C110.08 9.42 144.08 -16.43 171.78 -65.1"/>
+                <path opacity="0.85" d="M49 5.66C110.54 10.75 144.54 -15.37 172.7 -62.61"/>
+                <path opacity="0.87" d="M49 6.32C110.95 11.96 144.95 -14.41 173.5 -60.35"/>
+                <path opacity="0.88" d="M49 6.91C111.32 13.03 145.32 -13.56 174.19 -58.35"/>
+                <path opacity="0.9" d="M49 7.41C111.63 13.93 145.63 -12.85 174.74 -56.66"/>
+                <path opacity="0.91" d="M49 7.79C111.87 14.62 145.87 -12.3 175.16 -55.35"/>
+              </g>
+              <path d="M51-6C102-11 138-33 152-102" fill="none" stroke="#fffdf4" stroke-width="1.55"/>
+            </g>
+            <g id="bolt">
+              <circle cx="47" r="4" fill="#e1e8de" stroke="currentColor"/>
+              <circle cx="47" r="1.85" fill="currentColor"/>
+            </g>
+            <g id="tick" stroke="currentColor">
+              <path d="M0-202v9M0-202v4" stroke-width="1.3"/>
+              <path d="M0-202v4" transform="rotate(2)"/>
+              <path d="M0-202v4" transform="rotate(4)"/>
+              <path d="M0-202v4" transform="rotate(6)"/>
+              <path d="M0-202v4" transform="rotate(8)"/>
+            </g>
+            <path id="register" d="M-6 0H6M0-6V6" stroke="currentColor" stroke-width="1.15"/>
+            <marker id="dim" viewBox="0 -3 10 6" markerWidth="9" markerHeight="5.4" orient="auto-start-reverse" refX="9.7" refY="0">
+              <path d="M0-3 10 0 0 3Z" fill="#b74725"/>
+            </marker>
+          </defs>
+          <g transform="translate(300 245)">
+            <rect x="-296" y="-245" width="592" height="490" fill="url(#graph)" mask="url(#soft)"/>
+            <g opacity=".75">
+              <use href="#register" x="-286" y="-230"/><use href="#register" x="286" y="-230"/>
+              <use href="#register" x="-286" y="230"/><use href="#register" x="286" y="230"/>
+            </g>
+            <g fill="none" stroke="currentColor">
+              <circle r="220" stroke-dasharray="4 6" opacity=".55"/>
+              <circle r="207" stroke-width=".8"/>
+              <circle r="203" stroke-width="1.3"/>
+              <circle r="191" stroke-width="1.2"/>
+              <circle r="187" stroke-width=".85"/>
+              <path d="M-161 161 161-161M-161-161 161 161" stroke-dasharray="14 4 2 4" opacity=".57"/>
+            </g>
+            <g opacity=".86" stroke-width=".8">
+              <use href="#tick" transform="rotate(0)"/><use href="#tick" transform="rotate(10)"/><use href="#tick" transform="rotate(20)"/>
+              <use href="#tick" transform="rotate(30)"/><use href="#tick" transform="rotate(40)"/><use href="#tick" transform="rotate(50)"/>
+              <use href="#tick" transform="rotate(60)"/><use href="#tick" transform="rotate(70)"/><use href="#tick" transform="rotate(80)"/>
+              <use href="#tick" transform="rotate(90)"/><use href="#tick" transform="rotate(100)"/><use href="#tick" transform="rotate(110)"/>
+              <use href="#tick" transform="rotate(120)"/><use href="#tick" transform="rotate(130)"/><use href="#tick" transform="rotate(140)"/>
+              <use href="#tick" transform="rotate(150)"/><use href="#tick" transform="rotate(160)"/><use href="#tick" transform="rotate(170)"/>
+              <use href="#tick" transform="rotate(180)"/><use href="#tick" transform="rotate(190)"/><use href="#tick" transform="rotate(200)"/>
+              <use href="#tick" transform="rotate(210)"/><use href="#tick" transform="rotate(220)"/><use href="#tick" transform="rotate(230)"/>
+              <use href="#tick" transform="rotate(240)"/><use href="#tick" transform="rotate(250)"/><use href="#tick" transform="rotate(260)"/>
+              <use href="#tick" transform="rotate(270)"/><use href="#tick" transform="rotate(280)"/><use href="#tick" transform="rotate(290)"/>
+              <use href="#tick" transform="rotate(300)"/><use href="#tick" transform="rotate(310)"/><use href="#tick" transform="rotate(320)"/>
+              <use href="#tick" transform="rotate(330)"/><use href="#tick" transform="rotate(340)"/><use href="#tick" transform="rotate(350)"/>
+            </g>
+            <g id="rotating">
+              <use href="#blade" transform="rotate(0)"/>
+              <use href="#blade" transform="rotate(18)"/>
+              <use href="#blade" transform="rotate(36)"/>
+              <use href="#blade" transform="rotate(54)"/>
+              <use href="#blade" transform="rotate(72)"/>
+              <use href="#blade" transform="rotate(90)"/>
+              <use href="#blade" transform="rotate(108)"/>
+              <use href="#blade" transform="rotate(126)"/>
+              <use href="#blade" transform="rotate(144)"/>
+              <use href="#blade" transform="rotate(162)"/>
+              <use href="#blade" transform="rotate(180)"/>
+              <use href="#blade" transform="rotate(198)"/>
+              <use href="#blade" transform="rotate(216)"/>
+              <use href="#blade" transform="rotate(234)"/>
+              <use href="#blade" transform="rotate(252)"/>
+              <use href="#blade" transform="rotate(270)"/>
+              <use href="#blade" transform="rotate(288)"/>
+              <use href="#blade" transform="rotate(306)"/>
+              <use href="#blade" transform="rotate(324)"/>
+              <use href="#blade" transform="rotate(342)"/>
+              <g stroke="currentColor">
+                <circle r="59" fill="#f8f5ed" stroke-width="2"/>
+                <circle r="55" fill="none"/>
+                <circle r="52.5" fill="none" stroke-width=".8"/>
+                <circle r="41.5" fill="none"/>
+                <circle r="38" fill="url(#cone)" stroke-width="1.6"/>
+                <circle r="34" fill="none" stroke-width=".8"/>
+              </g>
+              <use href="#bolt" transform="rotate(0)"/>
+              <use href="#bolt" transform="rotate(30)"/>
+              <use href="#bolt" transform="rotate(60)"/>
+              <use href="#bolt" transform="rotate(90)"/>
+              <use href="#bolt" transform="rotate(120)"/>
+              <use href="#bolt" transform="rotate(150)"/>
+              <use href="#bolt" transform="rotate(180)"/>
+              <use href="#bolt" transform="rotate(210)"/>
+              <use href="#bolt" transform="rotate(240)"/>
+              <use href="#bolt" transform="rotate(270)"/>
+              <use href="#bolt" transform="rotate(300)"/>
+              <use href="#bolt" transform="rotate(330)"/>
+            </g>
+            <g stroke="currentColor" fill="none" stroke-width=".95">
+              <path d="M-277 0H277M0-242V242" stroke-dasharray="22 5 3 5" opacity=".72"/>
+              <circle r="128" stroke-dasharray="5 5" opacity=".48"/>
+            </g>
+            <g fill="none" stroke="#b74725" stroke-width="1.25">
+              <path d="M-254-184H-44M-254 184H-44" stroke-width=".9"/>
+              <path d="M-244-184V-21M-244 184V21" marker-start="url(#dim)"/>
+              <path d="M0 0H261M0 0 190.99-171.96"/>
+              <path d="M242 0A242 242 0 0 0 179.84-161.93" stroke-width="1.65" marker-start="url(#dim)" marker-end="url(#dim)"/>
+              <circle cx="152.35" cy="-137.17" r="4.4" fill="#b74725"/>
+              <circle r="11.5" fill="#f8f5ed" stroke-width="1.8"/>
+              <path d="M-18 0H18M0-18V18"/>
+            </g>
+            <g fill="#ad4323" font-size="19" font-family="Consolas,monospace" text-anchor="middle">
+              <text x="-244" y="6" font-style="italic">D</text>
+              <text x="257" y="-91">42°</text>
+            </g>
+          </g>
+        </svg>
+        <figcaption class="caption">
+          <span><b>Fig. 01</b> / &nbsp;Fan rotor</span>
+          <button type="button" class="control spin" hidden data-active="false" aria-controls="rotating">
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+              <path class="play" d="M5 2.5 18 10 5 17.5Z"/>
+              <path class="stop" d="M4 3h4v14H4zM12 3h4v14h-4z"/>
+            </svg>
+            <span>Spin rotor</span>
+          </button>
+        </figcaption>
+      </figure>
+    </div>
+
+    <section id="work" class="work" aria-labelledby="work-title">
+      <div class="section-head row">
+        <h2 id="work-title">Selected work</h2>
+        <button type="button" id="expand" class="control" hidden>
+          <span>Expand all</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/><path class="vertical" d="M12 3v18"/></svg>
+        </button>
+      </div>
+      <div class="projects">
+
+        <!-- EDIT PROJECT 01 • Start here. The illustration is a placeholder. -->
+        <details>
+          <summary>
+            <h3>
+              <span class="cover">
+                <span class="index">Project 01</span>
+                <svg viewBox="0 0 560 273" aria-hidden="true"><use href="#study-1"/></svg>
+              </span>
+              <span class="title">
+                <span>[Project title]</span>
+                <span class="toggle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg></span>
+              </span>
+            </h3>
+          </summary>
+          <dl>
+            <div>
+              <dt>Challenge</dt>
+              <dd>[Who needed a solution, and what constraint made the problem difficult?]</dd>
+            </div>
+            <div>
+              <dt>Process</dt>
+              <dd>[What did you try first? Describe one design change and the evidence behind it.]</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>[Which tools, materials or methods did you use, and for what purpose?]</dd>
+            </div>
+            <div>
+              <dt>Result</dt>
+              <dd>[How did the outcome compare with your target? Include a measurement if available.]</dd>
+            </div>
+            <div>
+              <dt>Lessons</dt>
+              <dd>[What would you do differently on the next iteration, and why?]</dd>
+            </div>
+          </dl>
+        </details>
+        <!-- END PROJECT 01 -->
+
+        <!-- EDIT PROJECT 02 • Start here. The illustration is a placeholder. -->
+        <details>
+          <summary>
+            <h3>
+              <span class="cover warm">
+                <span class="index">Project 02</span>
+                <svg viewBox="0 0 560 273" aria-hidden="true"><use href="#study-2"/></svg>
+              </span>
+              <span class="title">
+                <span>[Next project title]</span>
+                <span class="toggle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg></span>
+              </span>
+            </h3>
+          </summary>
+          <dl>
+            <div>
+              <dt>Challenge</dt>
+              <dd>[What question did you set out to answer? How would you judge success?]</dd>
+            </div>
+            <div>
+              <dt>Process</dt>
+              <dd>[What alternatives did you consider? Explain your role in choosing and testing one.]</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>[Which software, instruments or techniques helped you check your assumptions?]</dd>
+            </div>
+            <div>
+              <dt>Result</dt>
+              <dd>[What did you observe, and what remains unverified?]</dd>
+            </div>
+            <div>
+              <dt>Lessons</dt>
+              <dd>[Which assumption changed, and what would you test next?]</dd>
+            </div>
+          </dl>
+        </details>
+        <!-- END PROJECT 02 -->
+      </div>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-title">
+      <h2 id="about-title">About me</h2>
+      <!-- EDIT bio. Add a public email address or a résumé link below if desired. -->
+      <p>I’m Robert Antonyan, an engineering student at Case Western Reserve University. I use this portfolio to document the decisions behind each project, including the ideas I ruled out and what changed my mind.</p>
+    </section>
+  </main>
+  <footer class="footer wrap row">
+    <span class="tag">Engineering portfolio</span>
+    <a class="back" href="#top">Back to top <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
+  </footer>
+
+  <!-- Decorative cover drawings, kept separate from the project text. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="study-1" viewBox="0 0 560 273" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true">
+      <defs>
+        <pattern id="shading" width="4" height="6" patternUnits="userSpaceOnUse"><path d="M1 0v6" opacity=".6" stroke-width=".7"/></pattern>
+        <g id="plate">
+          <path d="M-115 0V15A115 42 0 0 0 115 15V0" fill="#dde5dd"/>
+          <path d="M-115 0V15A115 42 0 0 0 115 15V0A115 42 0 0 1-115 0" fill="url(#shading)"/>
+          <path d="M-115 12A115 42 0 0 0 115 12" stroke-width=".7"/>
+          <ellipse rx="115" ry="42" fill="#e9ede6"/>
+          <ellipse rx="111" ry="40" stroke-width=".65"/>
+          <ellipse rx="92" ry="33.6" stroke-dasharray="11 3 2 3" opacity=".68" stroke-width=".7"/>
+          <ellipse cx="92" cy="0" rx="8.5" ry="3.25" fill="#a0b5ae"/>
+          <ellipse cx="65.05" cy="23.76" rx="8.5" ry="3.25" fill="#a0b5ae"/>
+          <ellipse cx="0" cy="33.6" rx="8.5" ry="3.25" fill="#a0b5ae"/>
+          <ellipse cx="-65.05" cy="23.76" rx="8.5" ry="3.25" fill="#a0b5ae"/>
+          <ellipse cx="-92" cy="0" rx="8.5" ry="3.25" fill="#a0b5ae"/>
+          <ellipse cx="-65.05" cy="-23.76" rx="8.5" ry="3.25" fill="#a0b5ae"/>
+          <ellipse cx="0" cy="-33.6" rx="8.5" ry="3.25" fill="#a0b5ae"/>
+          <ellipse cx="65.05" cy="-23.76" rx="8.5" ry="3.25" fill="#a0b5ae"/>
+          <path d="M-67 0V-23H67V0A67 24.5 0 0 1-67 0" fill="#e0e7df"/>
+          <path d="M-67 0V-23H67V0A67 24.5 0 0 1-67 0" fill="url(#shading)"/>
+          <path d="M-67-3A67 24.5 0 0 0 67-3"/>
+          <ellipse cy="-23" rx="67" ry="24.5" fill="#e9ede6"/>
+          <ellipse cy="-23" rx="63.5" ry="23" stroke-width=".7"/>
+          <ellipse cy="-23" rx="44" ry="16" fill="#c0d0c8"/>
+          <path d="M-42-18C-32-34 32-34 42-18" stroke-width=".75"/>
+          <ellipse cy="-23" rx="49.5" ry="18" stroke-width=".7"/>
+        </g>
+        <g id="screw">
+          <path d="M-5-5V32L0 34 5 32V-5Z" fill="#d0ddd5"/>
+          <path d="M-5 31 5 28M-5 28 5 25M-5 25 5 22M-5 22 5 19M-5 19 5 16M-5 16 5 13M-5 13 5 10M-5 10 5 7" stroke-width=".8"/>
+          <path d="M-11-7V1L-4 5 7 4 11 0V-8Z" fill="#d1ddd5"/>
+          <path d="M-4-3V5M7-4V4"/>
+          <path d="M-11-7-7-11 4-12 11-8 7-4-4-3Z" fill="#e9ede6"/>
+        </g>
+      </defs>
+      <g transform="translate(280 0)">
+        <path d="M-136 205H136M-136 96H136M-92 43V226M92 43V226M-157 257 157 148M-157 148 157 257" stroke-dasharray="12 4 2 4" stroke-width=".8" opacity=".72"/>
+        <use href="#plate" y="201"/>
+        <path d="M-92 91V196M92 91V196M65 114V220M-65 114V220M0 124V235" stroke-width=".85" stroke-dasharray="4 5"/>
+        <use href="#plate" y="92"/>
+        <path d="M0 8V269M-152 147 152 37M-152 37 152 147" stroke-width=".85" stroke-dasharray="14 3 2 3" opacity=".85"/>
+        <use href="#screw" x="-92" y="37"/><use href="#screw" x="92" y="37"/>
+        <path d="M104 121 153 86H192M82 220 155 196H193" stroke-width=".95"/>
+        <circle cx="104" cy="121" r="2.5" fill="currentColor"/><circle cx="82" cy="220" r="2.5" fill="currentColor"/>
+      </g>
+    </symbol>
+    <symbol id="study-2" viewBox="0 0 560 273" stroke="currentColor" fill="none" stroke-width="1.15" aria-hidden="true">
+      <defs>
+        <path id="foil" d="M0 0C-9-25 41-47 93-46C164-45 244-13 300 0C215-3 162 8 95 12C55 14 6 13 0 0Z"/>
+      </defs>
+      <g transform="translate(97 182) rotate(6)">
+        <g stroke-width=".85" stroke-dasharray="13 4 2 4" opacity=".8">
+          <path d="M-45 0H365M-28 25 198-186M270 43 389-178M128-154H438M0 41V-94"/>
+        </g>
+        <g fill="#f1e8da" fill-opacity=".48">
+          <use href="#foil" transform="translate(165 -153) scale(0.664)"/>
+          <use href="#foil" transform="translate(151.25 -140.25) scale(0.692)"/>
+          <use href="#foil" transform="translate(137.5 -127.5) scale(0.72)"/>
+          <use href="#foil" transform="translate(123.75 -114.75) scale(0.748)"/>
+          <use href="#foil" transform="translate(110 -102) scale(0.776)"/>
+          <use href="#foil" transform="translate(96.25 -89.25) scale(0.804)"/>
+          <use href="#foil" transform="translate(82.5 -76.5) scale(0.832)"/>
+          <use href="#foil" transform="translate(68.75 -63.75) scale(0.86)"/>
+          <use href="#foil" transform="translate(55 -51) scale(0.888)"/>
+          <use href="#foil" transform="translate(41.25 -38.25) scale(0.916)"/>
+          <use href="#foil" transform="translate(27.5 -25.5) scale(0.944)"/>
+          <use href="#foil" transform="translate(13.75 -12.75) scale(0.972)"/>
+        </g>
+        <g stroke-width=".85">
+          <path d="M0 0L165 -153"/>
+          <path d="M8 -24L170.3 -168.9"/>
+          <path d="M27 -35L182.9 -176.2"/>
+          <path d="M53 -42L200.2 -180.9"/>
+          <path d="M93 -46L226.8 -183.5"/>
+          <path d="M123 -44L246.7 -182.2"/>
+          <path d="M157 -38.5L269.2 -178.6"/>
+          <path d="M202 -28L299.1 -171.6"/>
+          <path d="M250 -13.8L331 -162.2"/>
+          <path d="M300 0L364.2 -153"/>
+          <path d="M95 12L228.1 -145"/>
+          <path d="M43 11.5L193.6 -145.4"/>
+        </g>
+        <use href="#foil" fill="#f1e8da" fill-opacity=".84" stroke-width="1.7"/>
+        <path d="M0 0H300M93-60V25" stroke-width=".85" stroke-dasharray="10 3 2 3"/>
+        <ellipse cx="42" cy="-13" rx="17" ry="15"/>
+        <ellipse cx="93" cy="-16" rx="20" ry="19"/>
+        <ellipse cx="146" cy="-14" rx="17" ry="15"/>
+        <ellipse cx="195" cy="-11" rx="12" ry="10"/>
+        <ellipse cx="231" cy="-8" rx="8" ry="6"/>
+        <g stroke-width=".9">
+          <path d="M0 20V49M300 9V49M0 41H300M-4 45 4 37M296 45 304 37"/>
+          <path d="M67-95 30-124H-5"/>
+          <circle cx="67" cy="-95" r="2.5" fill="currentColor"/>
+        </g>
+      </g>
+    </symbol>
+  </svg>
+
+  <script>
+    // The page and all project disclosures also work with scripts disabled.
+    (() => {
+      const rotor = document.querySelector('#rotating');
+      const spin = document.querySelector('.spin');
+      const projects = [...document.querySelectorAll('.projects details')];
+      const expand = document.querySelector('#expand');
+
+      spin.hidden = false;
+      spin.addEventListener('click', () => {
+        const run = spin.getAttribute('data-active') !== 'true';
+        rotor.classList.add('on');
+        rotor.classList.toggle('paused', !run);
+        spin.setAttribute('data-active', String(run));
+        spin.querySelector('span').textContent = run ? 'Pause rotor' : 'Spin rotor';
+      });
+
+      const allOpen = () => projects.every(project => project.open);
+      function updateButton() {
+        const open = allOpen();
+        expand.querySelector('span').textContent = open ? 'Collapse all' : 'Expand all';
+        expand.querySelector('.vertical').style.display = open ? 'none' : '';
+      }
+      expand.hidden = projects.length < 2;
+      expand.addEventListener('click', () => {
+        const open = !allOpen();
+        projects.forEach(project => project.open = open);
+        updateButton();
+      });
+      projects.forEach(project => project.addEventListener('toggle', updateButton));
+      updateButton();
+
+      // Include all five fields for every project in print and PDF copies.
+      let previous;
+      window.addEventListener('beforeprint', () => {
+        if (previous) return;
+        previous = projects.map(project => project.open);
+        projects.forEach(project => project.open = true);
+      });
+      window.addEventListener('afterprint', () => {
+        if (!previous) return;
+        projects.forEach((project, i) => project.open = previous[i]);
+        previous = null;
+      });
+    })();
+  </script>
 </body>
 </html>
