@@ -1,665 +1,952 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f5ed">
-  <title>shadyrobin237 | Engineering projects</title>
-  <meta name="description" content="An engineering student’s portfolio of design challenges, decisions, tests and lessons learned.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23093739'/%3E%3Cpath d='M16 4V28M4 16H28M8 8L24 24M24 8L8 24' stroke='%23f8f5ed' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23cf582f'/%3E%3C/svg%3E">
-  <!--
-    PORTFOLIO EDITING GUIDE
-    Search for EDIT in the body below. Each project is one <details> block.
-    Replace bracketed prompts with your own words. Duplicate a block to add work.
-    The two cover drawings are decorative studies. Replace a cover SVG with
-    <img src="data:image/..." alt="Description of your work"> to embed a photo.
-    No build step, web fonts, JavaScript libraries or external assets are needed.
-  -->
-  <style>
-    :root {
-      --paper:#f8f5ed;
-      --ink:#103c3c;
-      --body:#405754;
-      --rust:#b74725;
-      --line:#b9beb1;
-      --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
-      --serif:"Times New Roman",Times,serif;
-      --sans:"Segoe UI",Arial,sans-serif;
-      --width: min(87%, 1312px);
-    }
-    * {box-sizing:border-box}
-    html {scroll-behavior:smooth;scroll-padding-top:24px}
-    body {margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 var(--sans)}
-    body::after {
-      content:"";position:fixed;inset:0;z-index:3;opacity:.052;pointer-events:none;
-      background:url("data:image/svg+xml,%3Csvg viewBox='0 0 165 165' width='165' height='165' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.9' d='M0 0h165v165H0z'/%3E%3C/svg%3E");
-    }
-    h1,h2,h3,p,figure,dl,dd {margin:0}
-    h1,h2,h3 {font-family:var(--serif);font-weight:400;line-height:1.03;letter-spacing:-.045em}
-    a,button {color:inherit;text-decoration:none}
-    button {font:inherit;cursor:pointer;padding:0;border:0;background:none}
-    [hidden]{display:none!important}
-    svg,img {display:block;max-width:100%}
-    a,button,summary {touch-action:manipulation}
-    :focus-visible {outline:3px solid var(--rust);outline-offset:5px}
-    ::selection {background:#f3ceb8;color:#0b3435}
-    .wrap {width:var(--width);margin-inline:auto}
-    .skip {position:absolute;left:3%;top:-120px;padding:.7rem 1rem;background:var(--ink);color:white;z-index:5}
-    .skip:focus {top:8px}
-    .row,.brand,.action,.caption,.control,.title,.kicker,.back {display:flex;align-items:center}
-    .row,.caption,.title {justify-content:space-between}
-    .mast {height:90px;border-bottom:1px solid var(--line)}
-    .brand {gap:12px;font:bold 25px/1 var(--serif);letter-spacing:-.04em}
-    .brand svg {width:38px;height:38px;color:var(--rust)}
-    nav {display:flex;align-items:center;gap:clamp(22px,3.1vw,56px);font-weight:500;font-size:.96rem}
-    nav a,.back {position:relative;padding:10px 0}
-    nav a::after,.back::after {position:absolute;bottom:5px;left:0;content:"";width:0;height:1px;background:var(--rust);transition:width .22s}
-    nav a:hover::after,.back:hover::after {width:100%}
-    .hero {display:grid;grid-template-columns:51% 49%;align-items:center;padding:clamp(36px,3.4vw,60px) 0 clamp(40px,3.6vw,66px)}
-    .intro {min-width:0;position:relative;z-index:1}
-    .kicker,.caption,.index,dt,.tag {
-      font:600 .77rem/1.35 var(--mono);letter-spacing:.11em;text-transform:uppercase
-    }
-    .kicker,.index,dt,.tag {color:var(--rust)}
-    .kicker {gap:13px;margin-bottom:clamp(18px,1.8vw,28px)}
-    .kicker::before {content:"";width:36px;height:2px;background:currentColor}
-    h1 {font-size:clamp(4rem,7.87vw,119px);letter-spacing:-.052em;line-height:.94;margin-left:-.04em}
-    h1 em {font-weight:400;color:var(--rust);letter-spacing:-.057em}
-    .headline {display:block}
-    @media(max-height:820px) and (min-width:1051px){
-      .hero {padding:30px 0 36px}
-      .mast {height:76px}
-    }
-    .intro p {font-size:clamp(1.06rem,1.38vw,1.28rem);line-height:1.57;color:var(--body);max-width:24em;margin:clamp(20px,2vw,32px) 0 clamp(26px,2.4vw,40px);text-wrap:pretty}
-    .action {width:fit-content;gap:24px;padding:0 23px;height:53px;background:var(--ink);color:var(--paper);border-radius:5px;font-weight:600;font-size:.97rem;transition:background .2s}
-    .action:hover {background:#1c5553}
-    .icon {width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
-    .action:hover .icon {transform:translateY(3px)}
-    .plate {position:relative;min-width:0}
-    .drawing {width:100%;overflow:visible;color:var(--ink)}
-    .caption {margin:4px 2.4% 0;font-weight:500;letter-spacing:.075em;font-size:.72rem;gap:5px}
-    .caption b {font-weight:600;color:var(--rust);margin-right:10px}
-    .control {gap:9px;min-height:42px;font:500 .92rem/1.3 var(--sans);text-transform:none;letter-spacing:0}
-    .control:hover,.back:hover,nav a:hover {color:var(--rust)}
-    .spin .icon {width:30px;height:30px;border:1px solid;border-radius:100%;padding:7px;fill:currentColor;stroke:none}
-    .spin[data-active="true"] .icon {color:var(--rust)}
-    .spin[data-active="false"] .stop,.spin[data-active="true"] .play {display:none}
-    #rotating {transform-origin:0 0}
-    #rotating.on {animation:turn 9s linear infinite}
-    #rotating.paused {animation-play-state:paused}
-    @keyframes turn {to{transform:rotate(360deg)}}
-    section,.footer {border-top:1px solid var(--line)}
-    .work {padding:clamp(35px,3vw,52px) 0 clamp(58px,6vw,100px)}
-    h2 {font-size:clamp(2.75rem,4.55vw,4.5rem)}
-    .section-head {margin-bottom:clamp(25px,2.4vw,41px)}
-    .section-head button {align-self:end;margin-bottom:1px;gap:12px}
-    .section-head .icon {width:17px;height:17px}
-    .projects {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,3vw,50px);align-items:start}
-    details {min-width:0;overflow-wrap:anywhere}
-    summary {display:block;list-style:none;cursor:pointer}
-    summary::-webkit-details-marker {display:none}
-    .cover {display:block;position:relative;overflow:hidden;isolation:isolate;background-color:#e9ede6;border:1px solid #cbd2c8;border-radius:5px;color:#15494b}
-    .cover.warm {background-color:#f1e8da;border-color:#dad0be;color:#983c21}
-    .cover::before {content:"";position:absolute;inset:0;z-index:-1;opacity:.08;background-image:linear-gradient(currentColor 1px,transparent 1px),linear-gradient(90deg,currentColor 1px,transparent 1px);background-size:24px 24px;background-position:center}
-    .cover img,.cover svg {width:100%;aspect-ratio:2.05;object-fit:cover;transition:transform .5s ease}
-    .index {position:absolute;left:4%;top:7%;color:inherit;z-index:1;letter-spacing:.07em}
-    .title {gap:16px;padding:22px 0 18px;border-bottom:1px solid var(--line)}
-    h3 {font-size:clamp(1.98rem,2.8vw,3rem);letter-spacing:-.038em}
-    .toggle {width:39px;height:39px;border:1px solid #96a6a1;display:grid;place-items:center;flex:none;border-radius:50%;transition:background .2s,color .2s}
-    .toggle .icon {stroke-width:1.35}
-    details[open] .toggle .icon {transform:rotate(45deg)}
-    @media(hover:hover) {
-      summary:hover .cover :is(svg,img) {transform:scale(1.035)}
-      summary:hover .toggle {background:var(--ink);color:var(--paper);border-color:var(--ink)}
-    }
-    dl {padding-top:2px}
-    dl div {display:grid;grid-template-columns:24% auto;gap:10px;padding:20px 0;border-bottom:1px solid #d2d4c9}
-    dt {font-size:.75rem;padding-top:.35em}
-    dd,.about p {color:var(--body);text-wrap:pretty}
-    .about {display:grid;grid-template-columns:1fr 1fr;gap:3vw;padding:clamp(48px,5.7vw,94px) 0}
-    .about p {font-size:clamp(1.08rem,1.4vw,1.3rem);max-width:31em}
-    .about a {text-decoration:underline;text-underline-offset:4px}
-    .footer {padding:22px 0 30px}
-    .back {gap:10px;font-size:.93rem}
-    .back .icon {transform:rotate(180deg);width:17px}
-    .tag {color:var(--body);font-size:.72rem}
-    @media(max-width:1050px) {
-      :root {--width:90%}
-      .mast {height:78px}
-      .intro p {max-width:92%;font-size:1.02rem}
-      .kicker {font-size:.71rem}
-      .caption {font-size:.63rem}
-      .caption b {margin-right:5px}
-      dl div {grid-template-columns:1fr;gap:8px}
-    }
-    @media(max-width:800px) {
-      :root {--width:min(89%,600px)}
-      .hero {grid-template-columns:1fr;gap:30px;padding:48px 0 36px}
-      h1 {font-size:clamp(3rem,14.8vw,98px);line-height:.98}
-      .intro p {max-width:26em;font-size:1.11rem;margin:22px 0 26px}
-      .plate {width:100%;max-width:525px;justify-self:center}
-      .caption {font-size:.68rem}
-      .projects,.about {grid-template-columns:1fr}
-      .about {gap:24px}
-      dl div {grid-template-columns:24% auto;gap:10px}
-      .brand {font-size:22px;gap:8px}
-      .brand svg {width:33px;height:33px}
-      nav {font-size:.9rem}
-      .title {padding:18px 0}
-    }
-    @media(max-width:530px) {
-      .mast {height:70px}
-      .brand {font-size:20px}
-      .brand svg {width:29px;height:29px}
-      nav {gap:17px;font-size:.85rem}
-      .hero {padding-top:40px;gap:34px;padding-bottom:24px}
-      .intro p {font-size:1.02rem;margin:18px 0 23px}
-      .kicker {font-size:.65rem;gap:9px}
-      .kicker::before {width:25px}
-      .action {height:48px;padding:0 19px;font-size:.92rem;gap:20px}
-      .control {font-size:.84rem;gap:7px}
-      .caption {font-size:.61rem;margin-top:3px}
-      .spin .icon {width:26px;height:26px;padding:6px}
-      .work {padding-top:28px}
-      h2 {font-size:clamp(2rem,9.6vw,2.9rem)}
-      .section-head button {align-self:center;gap:6px}
-      .section-head {margin-bottom:21px}
-      dl div {grid-template-columns:1fr;gap:6px;padding:16px 0}
-      .tag {font-size:.62rem;letter-spacing:.05em}
-      .index {font-size:.62rem}
-    }
-    @media(max-width:390px) {
-      .brand {font-size:18px;gap:5px}
-      nav {gap:12px;font-size:.78rem}
-      .brand svg {width:25px;height:25px}
-      .caption {letter-spacing:.02em}
-      .control {font-size:.79rem}
-      .section-head .icon {display:none}
-      .footer .tag {font-size:.58rem}
-    }
-    @media(prefers-reduced-motion:reduce) {
-      html {scroll-behavior:auto}
-      *,*::after {transition:none!important}
-    }
-    @media print {
-      :root {--width:100%}
-      body {background:white;font-size:10pt}
-      nav,.action,body::after,.control,.toggle,.back,.skip {display:none!important}
-      .mast {height:52px}
-      .hero {grid-template-columns:55% 45%;padding:22px 0}
-      h1 {font-size:45pt}
-      .intro p {font-size:11pt;margin:14px 0 0}
-      .caption {font-size:8pt}
-      .work,.about {padding:20px 0}
-      .projects {grid-template-columns:1fr;gap:18px}
-      .section-head {margin-bottom:15px}
-      h2 {font-size:26pt}
-      .cover {display:none}
-      h3 {font-size:20pt}
-      .title {padding:8px 0}
-      details {break-inside:avoid}
-      details::details-content {content-visibility:visible}
-      dl div {grid-template-columns:23% auto;padding:7px 0}
-      .about {grid-template-columns:25% auto;break-inside:avoid}
-      .about p {font-size:11pt}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#162e3c">
+<meta name="description" content="Robert Antonyan, Aerospace and Mechanical Engineering student at Case Western Reserve University. Mechanical design, machining, projects, and research in Brooklyn and Cleveland.">
+<title>Robert Antonyan — Engineering Portfolio</title>
+
+<!-- Share metadata (replace yourusername.github.io with your live GitHub Pages URL) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Robert Antonyan — Engineering Portfolio">
+<meta property="og:description" content="Aerospace and Mechanical Engineering student at Case Western Reserve University. Mechanical design, manual machining, robotics, and research.">
+<meta property="og:url" content="https://yourusername.github.io/">
+<meta property="og:image" content="https://yourusername.github.io/assets/portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Robert Antonyan — Engineering Portfolio">
+<meta name="twitter:description" content="Aerospace and Mechanical Engineering student at Case Western Reserve University.">
+<meta name="twitter:image" content="https://yourusername.github.io/assets/portrait.jpg">
+
+<!-- Inline SVG favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23162e3c'/%3E%3Crect x='10' y='50' width='44' height='4' rx='2' fill='%2399441f'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Segoe UI,system-ui,sans-serif' font-size='26' font-weight='650' fill='%23ffffff'%3ERA%3C/text%3E%3C/svg%3E">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --paper: #ffffff;
+  --navy: #162e3c;
+  --teal: #162c38;
+  --ink: #34434d;
+  --muted: #596971;
+  --line: #d6dce0;
+  --rust: #99441f;
+  --tint: #f0f3f4;
+  --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: Consolas, "Liberation Mono", ui-monospace, monospace;
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--teal);
+  font: 16.5px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: #d1e4df; color: var(--teal); }
+a { color: inherit; text-decoration: none; }
+button { background: none; color: inherit; font: inherit; padding: 0; border: 0; cursor: pointer; }
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+a:hover, button:hover { transition: color .15s ease; }
+:focus-visible { outline: 3px solid #cb744d; outline-offset: 4px; }
+[hidden] { display: none !important; }
+figure { margin: 0; }
+
+.skip {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  background: #fff;
+  color: var(--teal);
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-weight: 600;
+  z-index: 50;
+}
+.skip:focus { top: 10px; }
+
+.symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+.i {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  flex-shrink: 0;
+}
+
+.wrap { width: min(88%, 1080px); margin: auto; }
+
+/* Header & Navigation */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--navy);
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  transition: box-shadow .2s ease;
+}
+header.scrolled { box-shadow: 0 4px 18px rgba(10, 25, 34, 0.22); }
+
+.bar, nav, .actions, .textlink, .sectionhead, .cert, .bottom, .bottom a, .email, header .resume, .project-link {
+  display: flex;
+  align-items: center;
+}
+
+.bar { height: 64px; gap: clamp(20px, 2.6vw, 38px); font-size: 15px; }
+.brand {
+  margin-right: auto;
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+nav { gap: clamp(18px, 2.3vw, 34px); color: #dce7ec; }
+nav a { font-weight: 500; text-underline-offset: 6px; }
+header a:not(.brand):hover, nav a[aria-current] {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+}
+
+header .resume {
+  gap: 6px;
+  padding-left: clamp(20px, 2.4vw, 32px);
+  border-left: 1px solid rgba(255, 255, 255, 0.28);
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  text-underline-offset: 6px;
+}
+header .resume .i { width: 14px; height: 14px; opacity: 0.85; }
+
+#menu { display: none; }
+
+/* Typography */
+h1, h2, h3, h4, .title, .lead, .email, dt {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--teal);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+h1 {
+  color: #fff;
+  font-size: clamp(40px, 4.4vw, 62px);
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+  margin-bottom: 10px;
+}
+h2 { font-size: clamp(27px, 2.6vw, 32px); letter-spacing: -0.035em; }
+h3 { font-size: 22px; line-height: 1.25; }
+p, .desc, dd { margin: 0 0 1em; color: var(--ink); text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+
+.meta {
+  font: 500 13px/1.5 var(--mono);
+  color: #865034;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.textlink, .email {
+  gap: 7px;
+  width: fit-content;
+  color: var(--rust);
+  font-weight: 600;
+  font-size: 15.5px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.textlink:hover, .email:hover { color: var(--teal); text-decoration-thickness: 2px; }
+.textlink .i { width: 16px; height: 16px; }
+
+/* Hero */
+.hero-band { background: var(--navy); color: #fff; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(208px, 19vw, 248px);
+  gap: 5.5%;
+  align-items: center;
+  padding: clamp(40px, 4.8vw, 60px) 0;
+}
+
+.intro .discipline {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.35;
+  color: #fff;
+  margin: 0 0 4px;
+}
+.intro .school { font-size: 15.5px; color: #cbd9df; margin: 0 0 20px; }
+.introduction { max-width: 66ch; font-size: 16.5px; line-height: 1.58; }
+.introduction p { color: #eef3f6; margin: 0; }
+.introduction p + p { margin-top: 11px; }
+
+.hero .actions { flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; }
+.hero .actions a {
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #9fb3be;
+}
+.hero .actions a:hover { text-decoration-color: #fff; }
+.locations {
+  font-size: 14px;
+  color: #cbd9df;
+  border-left: 1px solid rgba(255, 255, 255, 0.28);
+  padding-left: 20px;
+}
+
+.portrait { width: 100%; max-width: 248px; justify-self: end; }
+.frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 5 / 6;
+  border-radius: 4px;
+  background: #234050;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+/* Unified Sections */
+.section {
+  border-top: 1px solid var(--line);
+  padding: clamp(46px, 5vw, 64px) 0;
+}
+#projects { border-top: none; }
+
+.sectionhead {
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-bottom: 28px;
+}
+.sectionhead .meta {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+/* Selected Projects (layout & modals preserved) */
+.projects { display: block; }
+.projects article { padding: 30px 0; }
+.projects article:first-child { padding-top: 0; }
+.projects article:last-child { padding-bottom: 0; }
+.projects article + article { border-top: 1px solid var(--line); }
+
+.card {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  grid-template-rows: 1fr auto auto auto 1fr;
+  gap: 0 5%;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+}
+.art, .machine, .concept {
+  display: grid;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 1.94;
+  overflow: hidden;
+  isolation: isolate;
+  background: #e6eae0;
+  border-radius: 3px;
+}
+.art { grid-row: 1 / -1; grid-column: 1; align-self: center; }
+.art img { position: absolute; mix-blend-mode: multiply; width: 100%; height: auto; }
+.art.drawing { background: #edf1f3; }
+.drawing img { width: 90%; top: 5%; clip-path: inset(2% 2% 30% 2%); }
+.art.wheg { background: #eaeef2; }
+.wheg img { width: 111%; top: -32%; clip-path: inset(1% 1% 12% 1%); }
+.shop, .machine { background: #f3eade; }
+.games, .concept { background: #153f40; }
+.art > svg, .machine > svg, .concept > svg { width: 100%; display: block; }
+.art > svg, .art img { transition: transform .45s ease; }
+.card:hover .art > svg, .card:hover .art img { transform: scale(1.018); }
+
+.card .meta { grid-column: 2; grid-row: 1; margin: 0 0 7px; align-self: end; }
+.title { grid-column: 2; grid-row: 2; font-size: clamp(23px, 2vw, 28px); display: block; }
+.card .desc { grid-column: 2; grid-row: 3; max-width: 56ch; margin-top: 8px; line-height: 1.5; font-size: 16px; }
+.project-link {
+  grid-column: 2;
+  grid-row: 5;
+  align-self: start;
+  margin-top: 16px;
+  gap: 7px;
+  color: var(--rust);
+  font-weight: 600;
+  font-size: 14.5px;
+}
+.project-link .i { height: 15px; width: 15px; }
+.card:hover .project-link { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Technical Toolkit */
+.cert {
+  gap: 9px;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--tint);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal);
+  line-height: 1.3;
+}
+.cert svg { width: 18px; height: 22px; color: var(--rust); flex-shrink: 0; }
+
+.toolkit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 6%;
+  margin: 0;
+}
+.toolkit-grid div {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.toolkit-grid dt { font-size: 17px; margin-bottom: 6px; }
+.toolkit-grid dd { margin: 0; line-height: 1.55; color: var(--ink); }
+
+/* Experience & Education Timeline */
+.timeline {
+  position: relative;
+  margin-left: 7px;
+  padding-left: 28px;
+  border-left: 2px solid var(--line);
+  max-width: 72ch;
+}
+.timeline article { position: relative; padding-bottom: 30px; }
+.timeline article:last-child { padding-bottom: 0; }
+.timeline article::before {
+  content: "";
+  position: absolute;
+  left: -35px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--rust);
+  background: var(--paper);
+}
+.timeline article:first-child::before { background: var(--rust); }
+.timeline h3 { margin: 4px 0 8px; }
+.timeline p { margin: 0; }
+.timeline p + p { margin-top: 8px; color: var(--muted); }
+
+/* Research */
+.studies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 6%;
+}
+.studies article {
+  display: flex;
+  flex-direction: column;
+}
+.studies h3 { margin: 6px 0 12px; max-width: 28ch; }
+.studies p { margin-bottom: 18px; }
+.studies .textlink { margin-top: auto; }
+
+/* Footer / Contact */
+footer {
+  background: var(--tint);
+  border-top: 1px solid var(--line);
+  padding: clamp(42px, 4.5vw, 54px) 0 24px;
+}
+footer .sectionhead { margin-bottom: 14px; }
+footer p { margin: 0 0 14px; max-width: 55ch; }
+.email { font-size: 18px; }
+.bottom {
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.bottom a { gap: 7px; font-weight: 500; color: var(--muted); }
+.bottom a:hover { color: var(--rust); }
+.bottom .i { transform: rotate(180deg); width: 15px; height: 15px; }
+
+/* Dialogs / Modals */
+dialog {
+  width: min(780px, 92vw);
+  max-width: none;
+  max-height: 88vh;
+  max-height: 88dvh;
+  border: 0;
+  background: var(--paper);
+  padding: 0;
+  color: var(--teal);
+  border-radius: 6px;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: rgba(13, 27, 34, 0.62); }
+html:has(dialog[open]) { overflow: hidden; }
+
+.close {
+  display: grid;
+  place-items: center;
+  position: sticky;
+  top: 14px;
+  float: right;
+  margin: 14px 14px 0 0;
+  background: var(--teal);
+  color: var(--paper);
+  border-radius: 50%;
+  height: 38px;
+  width: 38px;
+  z-index: 1;
+}
+.story { padding: clamp(28px, 5vw, 56px); }
+.story .meta { display: block; max-width: 88%; }
+.story h3 { font-size: clamp(27px, 3.4vw, 40px); margin: 14px 0 20px; line-height: 1.1; }
+.story h4 { font-size: 21px; margin: 24px 0 6px; line-height: 1.25; }
+.lead { font-size: 20px; line-height: 1.38; margin: 0 0 16px; text-wrap: pretty; }
+.story figure { margin: 26px 0; }
+.story img { width: 100%; display: block; background: #fff; }
+.story figcaption { font-size: 14px; line-height: 1.4; margin-top: 9px; color: var(--muted); }
+.story figure:is(.machine, .concept) { aspect-ratio: auto; margin: 26px 0 32px; background: none; }
+.machine svg { background: #efdfce; }
+.concept svg { background: #153f40; }
+.story .textlink { margin-top: 22px; }
+
+.poster-dialog { width: min(1100px, 94vw); }
+.poster-dialog .story h3 { margin-right: 40px; }
+.poster-dialog img { margin-top: 20px; }
+.poster-actions { display: flex; flex-wrap: wrap; gap: 14px 24px; margin-top: 12px; }
+.poster-actions .textlink { margin-top: 0; }
+.pdf-viewer {
+  display: block;
+  width: 100%;
+  height: 68vh;
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--tint);
+}
+.pdf-fallback {
+  padding: 28px;
+  text-align: center;
+  color: var(--ink);
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .wrap { width: 90%; }
+  .card { grid-template-columns: 39% 1fr; column-gap: 4%; }
+}
+
+@media (max-width: 900px) {
+  :root { scroll-padding-top: 68px; }
+  .bar { height: 60px; gap: 18px; }
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--navy);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 12px 5% 22px;
+  }
+  nav.open { display: grid; gap: 0; }
+  nav a { padding: 10px 0; width: fit-content; font-size: 16px; }
+  header .resume { margin-left: auto; padding: 0; border: 0; }
+  #menu { display: grid; align-content: center; gap: 6px; height: 44px; width: 29px; }
+  #menu span { height: 1.5px; width: 24px; background: currentColor; transition: transform .2s ease; }
+  #menu[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  #menu[aria-expanded="true"] span + span { transform: translateY(-3.75px) rotate(-45deg); }
+
+  .hero { grid-template-columns: minmax(0, 1fr) 184px; gap: 4.5%; padding: 36px 0; }
+  .intro .discipline { font-size: 18px; }
+  .intro .school { font-size: 15px; margin-bottom: 16px; }
+  .introduction { font-size: 16px; }
+  .card .desc { font-size: 15.5px; }
+  .project-link { margin-top: 12px; }
+}
+
+@media (max-width: 740px) {
+  body { font-size: 16px; }
+  .wrap { width: 88%; }
+  .brand { font-size: 15.5px; }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 28%;
+    gap: 18px 5%;
+    padding: 32px 0 34px;
+  }
+  .intro { display: contents; }
+  .identity { grid-column: 1; grid-row: 1; align-self: center; }
+  .portrait { grid-column: 2; grid-row: 1; max-width: 140px; align-self: center; }
+  .introduction, .hero .actions { grid-column: 1 / -1; max-width: none; margin: 0; }
+
+  h1 { font-size: clamp(30px, 8.5vw, 44px); line-height: 1.04; margin-bottom: 8px; }
+  h2 { font-size: 26px; }
+  .intro .discipline { font-size: 16px; line-height: 1.3; }
+  .intro .school { font-size: 14px; margin: 4px 0 0; }
+
+  .section { padding: 36px 0; }
+  .sectionhead { margin-bottom: 22px; }
+  .projects article { padding: 24px 0; }
+  .card { display: block; }
+  .art { margin-bottom: 16px; }
+  .card .meta { display: block; margin-bottom: 5px; }
+  .title { font-size: 22px; }
+  .project-link { margin-top: 13px; }
+
+  .toolkit-grid, .studies { grid-template-columns: 1fr; gap: 22px; }
+  .studies h3 { max-width: none; }
+
+  .timeline { padding-left: 22px; }
+  .timeline article { padding-bottom: 24px; }
+  .timeline article::before { left: -29px; }
+
+  .story { padding: 26px 20px; }
+  .story h3 { font-size: 28px; }
+  .story .meta { max-width: 82%; }
+}
+
+@media (max-width: 520px) {
+  .hero .actions { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .locations { border: 0; padding: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
 </head>
 <body id="top">
-  <a class="skip" href="#work">Skip to selected work</a>
-  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <path id="arrow" d="M12 3v17m-7-7 7 7 7-7"/>
-      <path id="plus" d="M3 12h18M12 3v18"/>
-      <path id="fin" d="M-3-5C-9-9-9-15-8-18Q-5-19.6-1-20C-4-14-3-10-.7-6Z"/>
-    </defs>
-  </svg>
-  <header class="wrap mast row">
-    <!-- EDIT identity here, in the page title, and in About. -->
-    <a class="brand" href="#top" aria-label="shadyrobin237, home">
-      <svg viewBox="-21 -21 42 42" fill="currentColor" aria-hidden="true">
-        <use href="#fin" transform="rotate(0)"/>
-        <use href="#fin" transform="rotate(30)"/>
-        <use href="#fin" transform="rotate(60)"/>
-        <use href="#fin" transform="rotate(90)"/>
-        <use href="#fin" transform="rotate(120)"/>
-        <use href="#fin" transform="rotate(150)"/>
-        <use href="#fin" transform="rotate(180)"/>
-        <use href="#fin" transform="rotate(210)"/>
-        <use href="#fin" transform="rotate(240)"/>
-        <use href="#fin" transform="rotate(270)"/>
-        <use href="#fin" transform="rotate(300)"/>
-        <use href="#fin" transform="rotate(330)"/>
-        <circle r="3.6"/>
-      </svg>
-      shadyrobin237
-    </a>
-    <nav aria-label="Main">
-      <a href="#work">Selected work</a>
-      <a href="#about">About</a>
-      <!-- Optional résumé link. Add your own URL and uncomment.
-      <a href="YOUR_RESUME_URL">Résumé ↗</a>
-      -->
-    </nav>
-  </header>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true"><defs>
+  <symbol id="diag" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 15v6h18v-6"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</defs></svg>
 
-  <main class="wrap">
-    <div class="hero">
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header id="site-header">
+  <div class="wrap bar">
+    <a href="#top" class="brand" aria-label="Robert Antonyan — Back to top">Robert Antonyan</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#experience">Experience</a>
+      <a href="#research">Research</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="resume" href="assets/Robert-Antonyan-Resume.pdf" target="_blank" rel="noopener noreferrer">
+      Resume <svg class="i" aria-hidden="true"><use href="#diag"/></svg>
+    </a>
+    <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- 01 / Introduction and About -->
+  <section class="hero-band" id="about" aria-label="About me">
+    <div class="wrap hero">
       <div class="intro">
-        <!-- EDIT introduction -->
-        <div class="kicker">Engineering student portfolio</div>
-        <h1>Ideas,<span class="headline">made <em>tangible.</em></span></h1>
-        <p>I’m an engineering student interested in how things work, how they fail, and how to make them better.</p>
-        <a href="#work" class="action">Explore the work <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <div class="identity">
+          <h1>Robert Antonyan</h1>
+          <p class="discipline">Aerospace and Mechanical Engineering</p>
+          <p class="school">Case Western Reserve University · Class of 2029</p>
+        </div>
+        <div class="introduction">
+          <p>I’ve been on both sides of an engineering drawing. At IEH Corporation, I used drawings to assemble aerospace components. At Case Western, I drew the holder for a push-to-turn oven knob and revised the rod to match its threads.</p>
+          <p>I studied aerospace at Brooklyn Tech before moving to Cleveland. I’m especially interested in how a CAD model becomes a part someone can make, inspect, and use.</p>
+        </div>
+        <div class="actions">
+          <a href="mailto:rantonyan13@gmail.com">rantonyan13@gmail.com</a>
+          <span class="locations">Brooklyn, NY &nbsp;/&nbsp; Cleveland, OH</span>
+        </div>
       </div>
-      <figure class="plate">
-        <!-- Original diagram. The repeated blade, hub and bolt circle turn together. -->
-        <svg class="drawing" viewBox="0 0 600 490" role="img" aria-labelledby="fig-title fig-desc" xmlns="http://www.w3.org/2000/svg">
-          <title id="fig-title">Fan rotor, front elevation</title>
-          <desc id="fig-desc">Twenty curved blades sweep around a central hub. A drafting grid, centerlines and dimension arrows mark the rotor’s diameter and a 42 degree angle.</desc>
-          <defs>
-            <pattern id="squares" width="22" height="22" patternUnits="userSpaceOnUse">
-              <path d="M22 0H0V22" fill="none" stroke="#426865" stroke-width=".8" opacity=".29"/>
-            </pattern>
-            <pattern id="graph" width="110" height="110" patternUnits="userSpaceOnUse">
-              <rect width="110" height="110" fill="url(#squares)"/>
-              <path d="M110 0H0V110" stroke="#426865" opacity=".19" stroke-width="1" fill="none"/>
-            </pattern>
-            <radialGradient id="fade"><stop offset=".66" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
-            <mask id="soft"><ellipse rx="373" ry="302" fill="url(#fade)"/></mask>
-            <linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="126" y1="-61" x2="162" y2="-8">
-              <stop stop-color="#f8f5ed"/><stop offset=".38" stop-color="#c5d5cd"/><stop offset=".78" stop-color="#668c86"/><stop offset="1" stop-color="#16474a"/>
-            </linearGradient>
-            <radialGradient id="cone" cx=".34" cy=".26" r=".8">
-              <stop stop-color="#fffdf6"/><stop offset=".66" stop-color="#dbe2d7"/><stop offset=".98" stop-color="#84a49c"/>
-            </radialGradient>
-            <g id="blade" stroke="currentColor" stroke-linejoin="round">
-              <path d="M48-8C102-14 136-35 150-106A183.7 183.7 0 0 1 175.4-54.6C146-12 112 15 49 8Z" fill="url(#metal)" stroke-width="1.65"/>
-              <g fill="none" stroke-width=".78">
-                <path opacity="0.56" d="M49 -6.69C102.82 -11.62 136.82 -33.11 152.7 -102.13"/>
-                <path opacity="0.59" d="M49 -5.41C103.62 -9.3 137.62 -31.28 155.2 -98.28"/>
-                <path opacity="0.62" d="M49 -4.17C104.39 -7.06 138.39 -29.5 157.54 -94.49"/>
-                <path opacity="0.65" d="M49 -2.97C105.14 -4.89 139.14 -27.78 159.71 -90.77"/>
-                <path opacity="0.68" d="M49 -1.82C105.86 -2.8 139.86 -26.12 161.72 -87.14"/>
-                <path opacity="0.7" d="M49 -0.71C106.56 -0.79 140.56 -24.52 163.57 -83.6"/>
-                <path opacity="0.73" d="M49 0.36C107.22 1.15 141.22 -22.99 165.28 -80.17"/>
-                <path opacity="0.75" d="M49 1.37C107.86 2.99 141.86 -21.52 166.85 -76.86"/>
-                <path opacity="0.78" d="M49 2.34C108.46 4.75 142.46 -20.13 168.28 -73.68"/>
-                <path opacity="0.8" d="M49 3.26C109.04 6.41 143.04 -18.81 169.57 -70.65"/>
-                <path opacity="0.82" d="M49 4.12C109.57 7.97 143.57 -17.58 170.74 -67.78"/>
-                <path opacity="0.84" d="M49 4.92C110.08 9.42 144.08 -16.43 171.78 -65.1"/>
-                <path opacity="0.85" d="M49 5.66C110.54 10.75 144.54 -15.37 172.7 -62.61"/>
-                <path opacity="0.87" d="M49 6.32C110.95 11.96 144.95 -14.41 173.5 -60.35"/>
-                <path opacity="0.88" d="M49 6.91C111.32 13.03 145.32 -13.56 174.19 -58.35"/>
-                <path opacity="0.9" d="M49 7.41C111.63 13.93 145.63 -12.85 174.74 -56.66"/>
-                <path opacity="0.91" d="M49 7.79C111.87 14.62 145.87 -12.3 175.16 -55.35"/>
-              </g>
-              <path d="M51-6C102-11 138-33 152-102" fill="none" stroke="#fffdf4" stroke-width="1.55"/>
-            </g>
-            <g id="bolt">
-              <circle cx="47" r="4" fill="#e1e8de" stroke="currentColor"/>
-              <circle cx="47" r="1.85" fill="currentColor"/>
-            </g>
-            <g id="tick" stroke="currentColor">
-              <path d="M0-202v9M0-202v4" stroke-width="1.3"/>
-              <path d="M0-202v4" transform="rotate(2)"/>
-              <path d="M0-202v4" transform="rotate(4)"/>
-              <path d="M0-202v4" transform="rotate(6)"/>
-              <path d="M0-202v4" transform="rotate(8)"/>
-            </g>
-            <path id="register" d="M-6 0H6M0-6V6" stroke="currentColor" stroke-width="1.15"/>
-            <marker id="dim" viewBox="0 -3 10 6" markerWidth="9" markerHeight="5.4" orient="auto-start-reverse" refX="9.7" refY="0">
-              <path d="M0-3 10 0 0 3Z" fill="#b74725"/>
-            </marker>
-          </defs>
-          <g transform="translate(300 245)">
-            <rect x="-296" y="-245" width="592" height="490" fill="url(#graph)" mask="url(#soft)"/>
-            <g opacity=".75">
-              <use href="#register" x="-286" y="-230"/><use href="#register" x="286" y="-230"/>
-              <use href="#register" x="-286" y="230"/><use href="#register" x="286" y="230"/>
-            </g>
-            <g fill="none" stroke="currentColor">
-              <circle r="220" stroke-dasharray="4 6" opacity=".55"/>
-              <circle r="207" stroke-width=".8"/>
-              <circle r="203" stroke-width="1.3"/>
-              <circle r="191" stroke-width="1.2"/>
-              <circle r="187" stroke-width=".85"/>
-              <path d="M-161 161 161-161M-161-161 161 161" stroke-dasharray="14 4 2 4" opacity=".57"/>
-            </g>
-            <g opacity=".86" stroke-width=".8">
-              <use href="#tick" transform="rotate(0)"/><use href="#tick" transform="rotate(10)"/><use href="#tick" transform="rotate(20)"/>
-              <use href="#tick" transform="rotate(30)"/><use href="#tick" transform="rotate(40)"/><use href="#tick" transform="rotate(50)"/>
-              <use href="#tick" transform="rotate(60)"/><use href="#tick" transform="rotate(70)"/><use href="#tick" transform="rotate(80)"/>
-              <use href="#tick" transform="rotate(90)"/><use href="#tick" transform="rotate(100)"/><use href="#tick" transform="rotate(110)"/>
-              <use href="#tick" transform="rotate(120)"/><use href="#tick" transform="rotate(130)"/><use href="#tick" transform="rotate(140)"/>
-              <use href="#tick" transform="rotate(150)"/><use href="#tick" transform="rotate(160)"/><use href="#tick" transform="rotate(170)"/>
-              <use href="#tick" transform="rotate(180)"/><use href="#tick" transform="rotate(190)"/><use href="#tick" transform="rotate(200)"/>
-              <use href="#tick" transform="rotate(210)"/><use href="#tick" transform="rotate(220)"/><use href="#tick" transform="rotate(230)"/>
-              <use href="#tick" transform="rotate(240)"/><use href="#tick" transform="rotate(250)"/><use href="#tick" transform="rotate(260)"/>
-              <use href="#tick" transform="rotate(270)"/><use href="#tick" transform="rotate(280)"/><use href="#tick" transform="rotate(290)"/>
-              <use href="#tick" transform="rotate(300)"/><use href="#tick" transform="rotate(310)"/><use href="#tick" transform="rotate(320)"/>
-              <use href="#tick" transform="rotate(330)"/><use href="#tick" transform="rotate(340)"/><use href="#tick" transform="rotate(350)"/>
-            </g>
-            <g id="rotating">
-              <use href="#blade" transform="rotate(0)"/>
-              <use href="#blade" transform="rotate(18)"/>
-              <use href="#blade" transform="rotate(36)"/>
-              <use href="#blade" transform="rotate(54)"/>
-              <use href="#blade" transform="rotate(72)"/>
-              <use href="#blade" transform="rotate(90)"/>
-              <use href="#blade" transform="rotate(108)"/>
-              <use href="#blade" transform="rotate(126)"/>
-              <use href="#blade" transform="rotate(144)"/>
-              <use href="#blade" transform="rotate(162)"/>
-              <use href="#blade" transform="rotate(180)"/>
-              <use href="#blade" transform="rotate(198)"/>
-              <use href="#blade" transform="rotate(216)"/>
-              <use href="#blade" transform="rotate(234)"/>
-              <use href="#blade" transform="rotate(252)"/>
-              <use href="#blade" transform="rotate(270)"/>
-              <use href="#blade" transform="rotate(288)"/>
-              <use href="#blade" transform="rotate(306)"/>
-              <use href="#blade" transform="rotate(324)"/>
-              <use href="#blade" transform="rotate(342)"/>
-              <g stroke="currentColor">
-                <circle r="59" fill="#f8f5ed" stroke-width="2"/>
-                <circle r="55" fill="none"/>
-                <circle r="52.5" fill="none" stroke-width=".8"/>
-                <circle r="41.5" fill="none"/>
-                <circle r="38" fill="url(#cone)" stroke-width="1.6"/>
-                <circle r="34" fill="none" stroke-width=".8"/>
-              </g>
-              <use href="#bolt" transform="rotate(0)"/>
-              <use href="#bolt" transform="rotate(30)"/>
-              <use href="#bolt" transform="rotate(60)"/>
-              <use href="#bolt" transform="rotate(90)"/>
-              <use href="#bolt" transform="rotate(120)"/>
-              <use href="#bolt" transform="rotate(150)"/>
-              <use href="#bolt" transform="rotate(180)"/>
-              <use href="#bolt" transform="rotate(210)"/>
-              <use href="#bolt" transform="rotate(240)"/>
-              <use href="#bolt" transform="rotate(270)"/>
-              <use href="#bolt" transform="rotate(300)"/>
-              <use href="#bolt" transform="rotate(330)"/>
-            </g>
-            <g stroke="currentColor" fill="none" stroke-width=".95">
-              <path d="M-277 0H277M0-242V242" stroke-dasharray="22 5 3 5" opacity=".72"/>
-              <circle r="128" stroke-dasharray="5 5" opacity=".48"/>
-            </g>
-            <g fill="none" stroke="#b74725" stroke-width="1.25">
-              <path d="M-254-184H-44M-254 184H-44" stroke-width=".9"/>
-              <path d="M-244-184V-21M-244 184V21" marker-start="url(#dim)"/>
-              <path d="M0 0H261M0 0 190.99-171.96"/>
-              <path d="M242 0A242 242 0 0 0 179.84-161.93" stroke-width="1.65" marker-start="url(#dim)" marker-end="url(#dim)"/>
-              <circle cx="152.35" cy="-137.17" r="4.4" fill="#b74725"/>
-              <circle r="11.5" fill="#f8f5ed" stroke-width="1.8"/>
-              <path d="M-18 0H18M0-18V18"/>
-            </g>
-            <g fill="#ad4323" font-size="19" font-family="Consolas,monospace" text-anchor="middle">
-              <text x="-244" y="6" font-style="italic">D</text>
-              <text x="257" y="-91">42°</text>
-            </g>
-          </g>
-        </svg>
-        <figcaption class="caption">
-          <span><b>Fig. 01</b> / &nbsp;Fan rotor</span>
-          <button type="button" class="control spin" hidden data-active="false" aria-controls="rotating">
-            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
-              <path class="play" d="M5 2.5 18 10 5 17.5Z"/>
-              <path class="stop" d="M4 3h4v14H4zM12 3h4v14h-4z"/>
-            </svg>
-            <span>Spin rotor</span>
-          </button>
-        </figcaption>
+      <figure class="portrait">
+        <div class="frame">
+          <img src="assets/portrait.jpg" alt="Portrait of Robert Antonyan" width="480" height="576">
+        </div>
       </figure>
     </div>
+  </section>
 
-    <section id="work" class="work" aria-labelledby="work-title">
-      <div class="section-head row">
-        <h2 id="work-title">Selected work</h2>
-        <button type="button" id="expand" class="control" hidden>
-          <span>Expand all</span>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/><path class="vertical" d="M12 3v18"/></svg>
+  <!-- 02 / Selected Projects -->
+  <section class="wrap section" id="projects">
+    <div class="sectionhead"><h2>Selected projects</h2></div>
+    <div class="projects">
+      <article>
+        <button class="card" data-open="adapter" aria-haspopup="dialog">
+          <span class="art drawing"><img src="assets/knob-holder.png" alt="Dimensioned front and side views of the knob holder" loading="lazy"></span>
+          <span class="meta">Mechanical design · EMAE 160</span>
+          <span class="title">Push-to-turn oven knob</span>
+          <span class="desc">A push-operated adapter for people who have difficulty gripping and turning a stove knob.</span>
+          <span class="project-link">View project <svg class="i" aria-hidden="true"><use href="#diag"/></svg></span>
         </button>
-      </div>
-      <div class="projects">
+        <dialog id="adapter" aria-labelledby="knob-name">
+          <button class="close" aria-label="Close" autofocus><svg class="i" aria-hidden="true"><use href="#x"/></svg></button>
+          <div class="story">
+            <span class="meta">01 · Fall 2026 · EMAE 160</span>
+            <h3 id="knob-name">Push-to-turn oven knob</h3>
+            <p class="lead">How do you turn a knob when twisting your wrist is the hardest part?</p>
+            <p>Our team designed an adapter that translates a push into rotation. My part of the mechanism was the holder that fits over the existing knob.</p>
+            <h4>Getting the connection right</h4>
+            <p>I modeled the holder in SOLIDWORKS and made drawings for the holder and housing. The holder has a 5/8–11 external thread. I revised the rod geometry so the two parts would mate, then documented the interface in the part drawing.</p>
+            <figure><img src="assets/knob-holder.png" alt="Dimensioned knob holder with a 5/8–11 threaded connection" loading="lazy"><figcaption>Knob holder · Front, side, and isometric views</figcaption></figure>
+            <figure><img src="assets/knob-housing.png" alt="Dimensioned housing with two opposing slots" loading="lazy"><figcaption>Mechanism housing · Opposing guide slots</figcaption></figure>
+            <h4>What I’d check next</h4>
+            <p>The drawings describe how the parts fit. To evaluate the design with users, I’d measure the push force needed to turn the knob and check whether the holder slips across different knob shapes.</p>
+          </div>
+        </dialog>
+      </article>
 
-        <!-- EDIT PROJECT 01 • Start here. The illustration is a placeholder. -->
-        <details>
-          <summary>
-            <h3>
-              <span class="cover">
-                <span class="index">Project 01</span>
-                <svg viewBox="0 0 560 273" aria-hidden="true"><use href="#study-1"/></svg>
-              </span>
-              <span class="title">
-                <span>[Project title]</span>
-                <span class="toggle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg></span>
-              </span>
-            </h3>
-          </summary>
-          <dl>
-            <div>
-              <dt>Challenge</dt>
-              <dd>[Who needed a solution, and what constraint made the problem difficult?]</dd>
-            </div>
-            <div>
-              <dt>Process</dt>
-              <dd>[What did you try first? Describe one design change and the evidence behind it.]</dd>
-            </div>
-            <div>
-              <dt>Tools</dt>
-              <dd>[Which tools, materials or methods did you use, and for what purpose?]</dd>
-            </div>
-            <div>
-              <dt>Result</dt>
-              <dd>[How did the outcome compare with your target? Include a measurement if available.]</dd>
-            </div>
-            <div>
-              <dt>Lessons</dt>
-              <dd>[What would you do differently on the next iteration, and why?]</dd>
-            </div>
-          </dl>
-        </details>
-        <!-- END PROJECT 01 -->
+      <article>
+        <button class="card" data-open="vehicle" aria-haspopup="dialog">
+          <span class="art wheg"><img src="assets/wheg-wheel.png" alt="SOLIDWORKS model of a wheel with three hooked legs" loading="lazy"></span>
+          <span class="meta">Robotics · ENGR 130</span>
+          <span class="title">RC obstacle course vehicle</span>
+          <span class="desc">A four-person build with hooked wheels and a mechanism for collecting rings.</span>
+          <span class="project-link">View project <svg class="i" aria-hidden="true"><use href="#diag"/></svg></span>
+        </button>
+        <dialog id="vehicle" aria-labelledby="rc-name">
+          <button class="close" aria-label="Close" autofocus><svg class="i" aria-hidden="true"><use href="#x"/></svg></button>
+          <div class="story">
+            <span class="meta">02 · Spring 2026 · ENGR 130</span>
+            <h3 id="rc-name">RC obstacle course vehicle</h3>
+            <p class="lead">The vehicle already had hubs. The challenge was changing how it met the ground.</p>
+            <p>Our four-person team built a radio-controlled vehicle to travel through an obstacle course and collect rings. I modeled a three-spoke wheel with hooked legs, sometimes called a “wheg,” in SOLIDWORKS.</p>
+            <figure><img src="assets/wheg-wheel.png" alt="Three curved hooked legs and mounting holes on a central hub" loading="lazy"><figcaption>Three-spoke wheg · My SOLIDWORKS model</figcaption></figure>
+            <h4>Working with the existing hub</h4>
+            <p>The center needed to fit the vehicle’s mounting pattern. That left the spoke length and hook profile as the main features I could change to help the vehicle catch an obstacle’s edge.</p>
+            <h4>The team build</h4>
+            <p>I also helped develop the ring collector and assemble the prototype. For a second iteration, I’d compare the hooked wheels with round ones on the same course, tracking both successful climbs and time on flat ground.</p>
+          </div>
+        </dialog>
+      </article>
 
-        <!-- EDIT PROJECT 02 • Start here. The illustration is a placeholder. -->
-        <details>
-          <summary>
-            <h3>
-              <span class="cover warm">
-                <span class="index">Project 02</span>
-                <svg viewBox="0 0 560 273" aria-hidden="true"><use href="#study-2"/></svg>
-              </span>
-              <span class="title">
-                <span>[Next project title]</span>
-                <span class="toggle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg></span>
-              </span>
-            </h3>
-          </summary>
-          <dl>
-            <div>
-              <dt>Challenge</dt>
-              <dd>[What question did you set out to answer? How would you judge success?]</dd>
+      <article>
+        <button class="card" data-open="shop" aria-haspopup="dialog">
+          <span class="art shop">
+            <svg viewBox="0 0 560 288" aria-hidden="true" fill="none" stroke="#184749" stroke-width="1.6" stroke-linejoin="round">
+              <g fill="#eddcc7">
+                <path d="M77 69h88v149H77z" fill="#abb4a8"/><path d="M88 69v149M100 69v149M141 69v149M152 69v149"/>
+                <path d="M165 79h19v16h17v21h-36zM165 209h19v-16h17v-21h-36z" fill="#72938a"/>
+                <path d="M165 116h103v10h100v7h85v22h-85v7H268v10H165Z" fill="#faf4e6"/>
+                <path d="M268 116v56m100-46v36m-194-40h86m14 10h86m15 6h70" stroke-width=".9"/>
+                <path d="M453 144l33-19v38z" fill="#74938a"/><path d="M486 116h15v56h-15z"/>
+                <path d="M269 163l31 15 16 56h-31z" fill="#144646"/><path d="M269 163l20 9-14 13z" fill="#c26134"/>
+              </g>
+              <g stroke-width="1.05" stroke="#b7522c">
+                <path d="M57 144h465" stroke-dasharray="21 4 3 4"/>
+                <path d="M268 108V53m185 72V53M268 64h185M368 119V85m0 10h85"/>
+                <path d="M268 64l9-3v6zM453 64l-9-3v6zM368 95l9-3v6zM453 95l-9-3v6zM330 198v6l-10-3z" fill="#b7522c"/>
+                <path d="M327 201h68M221 97c-17 10-16 86 1 94s19-2 22-12M229 90q10 0 14 16" stroke-width="1.9"/>
+                <path d="M216 101l6-6-1 10Z" fill="#b7522c"/>
+              </g>
+            </svg>
+          </span>
+          <span class="meta">Manufacturing · EMAE 160</span>
+          <span class="title">Manual machining</span>
+          <span class="desc">Taking a dimensioned drawing to the manual mill and lathe, one operation at a time.</span>
+          <span class="project-link">View project <svg class="i" aria-hidden="true"><use href="#diag"/></svg></span>
+        </button>
+        <dialog id="shop" aria-labelledby="shop-name">
+          <button class="close" aria-label="Close" autofocus><svg class="i" aria-hidden="true"><use href="#x"/></svg></button>
+          <div class="story">
+            <span class="meta">03 · Fall 2026 · EMAE 160</span>
+            <h3 id="shop-name">Manual machining</h3>
+            <p class="lead">A drawing tells you the finished dimensions. You still have to decide how to get there.</p>
+            <p>In the manufacturing lab, I independently machined parts from engineering drawings on manual mills and lathes.</p>
+            <figure class="machine">
+              <svg viewBox="0 0 560 288" aria-hidden="true" fill="none" stroke="#184749" stroke-width="1.6" stroke-linejoin="round">
+                <g fill="#eddcc7">
+                  <path d="M77 69h88v149H77z" fill="#abb4a8"/><path d="M88 69v149M100 69v149M141 69v149M152 69v149"/>
+                  <path d="M165 79h19v16h17v21h-36zM165 209h19v-16h17v-21h-36z" fill="#72938a"/>
+                  <path d="M165 116h103v10h100v7h85v22h-85v7H268v10H165Z" fill="#faf4e6"/>
+                  <path d="M268 116v56m100-46v36m-194-40h86m14 10h86m15 6h70" stroke-width=".9"/>
+                  <path d="M453 144l33-19v38z" fill="#74938a"/><path d="M486 116h15v56h-15z"/>
+                  <path d="M269 163l31 15 16 56h-31z" fill="#144646"/><path d="M269 163l20 9-14 13z" fill="#c26134"/>
+                </g>
+                <g stroke-width="1.05" stroke="#b7522c">
+                  <path d="M57 144h465" stroke-dasharray="21 4 3 4"/>
+                  <path d="M268 108V53m185 72V53M268 64h185M368 119V85m0 10h85"/>
+                  <path d="M268 64l9-3v6zM453 64l-9-3v6zM368 95l9-3v6zM453 95l-9-3v6zM330 198v6l-10-3z" fill="#b7522c"/>
+                  <path d="M327 201h68M221 97c-17 10-16 86 1 94s19-2 22-12M229 90q10 0 14 16" stroke-width="1.9"/>
+                  <path d="M216 101l6-6-1 10Z" fill="#b7522c"/>
+                </g>
+              </svg>
+              <figcaption>Illustration · Turning a stepped shaft on a lathe</figcaption>
+            </figure>
+            <h4>Reading the geometry</h4>
+            <p>On the lathe, the stock rotates against a cutting tool to create cylindrical surfaces. On the mill, the cutter rotates while the workpiece is held in place. Going between the two made me think about which features I could reach in each setup.</p>
+            <h4>What I took back to CAD</h4>
+            <p>When I dimension a part, I now think about where the machinist can establish a reference surface and whether there’s room to get calipers around the finished feature.</p>
+          </div>
+        </dialog>
+      </article>
+
+      <article>
+        <button class="card" data-open="games" aria-haspopup="dialog">
+          <span class="art games">
+            <svg viewBox="0 0 560 288" fill="none" stroke="#f8f4e5" aria-hidden="true">
+              <rect x="96" y="42" width="368" height="204" rx="5" stroke-width="1.8"/>
+              <path d="M96 93H464M96 144H464M96 195H464M188 42V246M280 42V246M372 42V246" opacity=".2" stroke-dasharray="3 5"/>
+              <path d="M138 186L246 42L399 246L464 159.33L399 72.67" stroke-dasharray="6 6" stroke-width="2"/>
+              <path d="M138 186l54-72m-14 6 14-6-2 15" stroke-width="3"/>
+              <g fill="#f8f4e5"><circle cx="246" cy="42" r="4"/><circle cx="399" cy="246" r="4"/><circle cx="464" cy="159.33" r="4"/></g>
+              <circle cx="138" cy="186" r="12" fill="#f39059" stroke="none"/><circle cx="399" cy="72.67" r="14" stroke="#f39059" stroke-width="2"/><circle cx="399" cy="72.67" r="4" fill="#f39059" stroke="none"/>
+            </svg>
+          </span>
+          <span class="meta">Software · Independent</span>
+          <span class="title">Intuitle</span>
+          <span class="desc">A collection of daily games about estimating size, predicting motion, and trusting your eyes.</span>
+          <span class="project-link">View project <svg class="i" aria-hidden="true"><use href="#diag"/></svg></span>
+        </button>
+        <dialog id="games" aria-labelledby="game-name">
+          <button class="close" aria-label="Close" autofocus><svg class="i" aria-hidden="true"><use href="#x"/></svg></button>
+          <div class="story">
+            <span class="meta">04 · Independent project</span>
+            <h3 id="game-name">Intuitle</h3>
+            <p class="lead">How close can you get before you reach for a calculator?</p>
+            <p>I’ve been working on short browser games that let people test their intuition. In <em>Trajectory</em>, you predict where a bouncing ball goes. In <em>Cleave</em>, you try to divide a shape into two equal areas.</p>
+            <figure class="concept">
+              <svg viewBox="0 0 560 288" fill="none" stroke="#f8f4e5" aria-hidden="true">
+                <rect x="96" y="42" width="368" height="204" rx="5" stroke-width="1.8"/>
+                <path d="M96 93H464M96 144H464M96 195H464M188 42V246M280 42V246M372 42V246" opacity=".2" stroke-dasharray="3 5"/>
+                <path d="M138 186L246 42L399 246L464 159.33L399 72.67" stroke-dasharray="6 6" stroke-width="2"/>
+                <path d="M138 186l54-72m-14 6 14-6-2 15" stroke-width="3"/>
+                <g fill="#f8f4e5"><circle cx="246" cy="42" r="4"/><circle cx="399" cy="246" r="4"/><circle cx="464" cy="159.33" r="4"/></g>
+                <circle cx="138" cy="186" r="12" fill="#f39059" stroke="none"/><circle cx="399" cy="72.67" r="14" stroke="#f39059" stroke-width="2"/><circle cx="399" cy="72.67" r="4" fill="#f39059" stroke="none"/>
+              </svg>
+              <figcaption>Trajectory · Concept illustration</figcaption>
+            </figure>
+            <h4>Designing the controls</h4>
+            <p>For Cleave, I separated moving the cut from rotating it. That lets a player adjust the angle without losing the point they picked.</p>
+            <h4>Making the score useful</h4>
+            <p>A number out of 100 tells you how close you were. Showing the target alongside your guess lets you see which direction you missed and by how much.</p>
+            <a class="textlink" href="https://intuitle.com/" target="_blank" rel="noopener noreferrer">Visit Intuitle <svg class="i" aria-hidden="true"><use href="#diag"/></svg></a>
+          </div>
+        </dialog>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 / Technical Toolkit -->
+  <section class="wrap section" id="toolkit">
+    <div class="sectionhead">
+      <h2>Technical toolkit</h2>
+      <p class="cert">
+        <svg viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="16" cy="14" r="12"/><path d="M10 14l4 4 8-9M9 24l-3 12 10-5 10 5-3-12"/></svg>
+        Certified SOLIDWORKS Associate (CSWA)
+      </p>
+    </div>
+    <dl class="toolkit-grid">
+      <div><dt>Design</dt><dd>SOLIDWORKS, Fusion 360, Inventor, assemblies, and dimensioned drawings</dd></div>
+      <div><dt>Manufacturing</dt><dd>Manual milling and turning, drilling, reaming, tapping, and mechanical assembly</dd></div>
+      <div><dt>Computation</dt><dd>MATLAB, numerical methods, mathematical modeling, and data analysis</dd></div>
+      <div><dt>Inspection &amp; lab</dt><dd>Vernier calipers, microscopy, and spectrophotometry</dd></div>
+    </dl>
+  </section>
+
+  <!-- 04 / Experience & Education -->
+  <section class="wrap section" id="experience">
+    <div class="sectionhead">
+      <h2>Experience &amp; education</h2>
+      <a class="textlink" href="assets/Robert-Antonyan-Resume.pdf" target="_blank" rel="noopener noreferrer">
+        View Resume <svg class="i" aria-hidden="true"><use href="#diag"/></svg>
+      </a>
+    </div>
+    <div class="timeline">
+      <article>
+        <span class="meta">2025 – May 2029 expected</span>
+        <h3>Case Western Reserve University</h3>
+        <p>Aerospace and Mechanical Engineering · Cleveland, OH</p>
+        <p>Coursework in manufacturing, statics and strength of materials, and engineering analysis and modeling.</p>
+      </article>
+      <article>
+        <span class="meta">July – August 2024</span>
+        <h3>IEH Corporation</h3>
+        <p>Summer intern</p>
+        <p>I assembled more than 1,000 aerospace components from drawings, inspected gold-plated wafers under a microscope, and updated inventory in SAP Business One.</p>
+      </article>
+      <article>
+        <span class="meta">2022 – 2025</span>
+        <h3>Weston Research Scholars</h3>
+        <p>Student researcher · Brooklyn Technical High School</p>
+        <p>Over three years, I worked on two research questions and presented my work at student science events in New York.</p>
+      </article>
+      <article>
+        <span class="meta">2021 – 2025</span>
+        <h3>Brooklyn Technical High School</h3>
+        <p>Aerospace major · Brooklyn, NY</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 / Research -->
+  <section class="wrap section" id="research">
+    <div class="sectionhead">
+      <h2>Research</h2>
+      <span class="meta">Weston Research Scholars</span>
+    </div>
+    <div class="studies">
+      <article>
+        <span class="meta">2023 – 2025</span>
+        <h3>PVC microplastics and bacterial growth</h3>
+        <p>My research partner and I studied the relationship between exposure to UV-treated PVC microplastics and bacterial growth. I presented our work at the Terra STEM Fair at NYU Tandon.</p>
+        <button class="textlink" data-open="poster-pvc" aria-haspopup="dialog">
+          View research poster <svg class="i" aria-hidden="true"><use href="#diag"/></svg>
+        </button>
+        <dialog id="poster-pvc" class="poster-dialog" aria-labelledby="poster-pvc-name">
+          <button class="close" aria-label="Close" autofocus><svg class="i" aria-hidden="true"><use href="#x"/></svg></button>
+          <div class="story">
+            <h3 id="poster-pvc-name">PVC microplastics and bacterial growth</h3>
+            <p>Robert Antonyan and Xuanjie Chen · Brooklyn Technical High School</p>
+            <div class="poster-actions">
+              <a class="textlink" href="assets/pvc-research-poster.png" target="_blank" rel="noopener noreferrer">
+                Open full size <svg class="i" aria-hidden="true"><use href="#diag"/></svg>
+              </a>
+              <a class="textlink" href="assets/pvc-research-poster.png" download="Weston-PVC-Research-Poster.png">
+                Download PNG <svg class="i" aria-hidden="true"><use href="#save"/></svg>
+              </a>
             </div>
-            <div>
-              <dt>Process</dt>
-              <dd>[What alternatives did you consider? Explain your role in choosing and testing one.]</dd>
+            <img src="assets/pvc-research-poster.png" alt="Weston Scholars research poster on PVC microplastics and bacterial growth" loading="lazy">
+          </div>
+        </dialog>
+      </article>
+
+      <article>
+        <span class="meta">2022 – 2023</span>
+        <h3>Moss as a candidate for bioremediation</h3>
+        <p>We used DNA barcoding to identify moss species and explored how their distribution related to heavy metals in soil and atmospheric CO₂. I presented the project at the Urban Barcode Project competition at CUNY City Tech.</p>
+        <button class="textlink" data-open="poster-moss" aria-haspopup="dialog">
+          View research poster <svg class="i" aria-hidden="true"><use href="#diag"/></svg>
+        </button>
+        <dialog id="poster-moss" class="poster-dialog" aria-labelledby="poster-moss-name">
+          <button class="close" aria-label="Close" autofocus><svg class="i" aria-hidden="true"><use href="#x"/></svg></button>
+          <div class="story">
+            <h3 id="poster-moss-name">Moss as a candidate for bioremediation</h3>
+            <p>Robert Antonyan, Xuanjie Chen, and Michael A. Estrella · Brooklyn Technical High School</p>
+            <div class="poster-actions">
+              <a class="textlink" href="assets/RX-Poster-Moss.pdf" target="_blank" rel="noopener noreferrer">
+                Open PDF in new tab <svg class="i" aria-hidden="true"><use href="#diag"/></svg>
+              </a>
+              <a class="textlink" href="assets/RX-Poster-Moss.pdf" download="RX-Poster-Moss.pdf">
+                Download PDF <svg class="i" aria-hidden="true"><use href="#save"/></svg>
+              </a>
             </div>
-            <div>
-              <dt>Tools</dt>
-              <dd>[Which software, instruments or techniques helped you check your assumptions?]</dd>
-            </div>
-            <div>
-              <dt>Result</dt>
-              <dd>[What did you observe, and what remains unverified?]</dd>
-            </div>
-            <div>
-              <dt>Lessons</dt>
-              <dd>[Which assumption changed, and what would you test next?]</dd>
-            </div>
-          </dl>
-        </details>
-        <!-- END PROJECT 02 -->
-      </div>
-    </section>
+            <object class="pdf-viewer" data="assets/RX-Poster-Moss.pdf#view=FitH" type="application/pdf">
+              <div class="pdf-fallback">
+                <p>Inline PDF preview isn’t supported in this browser.</p>
+                <a class="textlink" href="assets/RX-Poster-Moss.pdf" target="_blank" rel="noopener noreferrer">
+                  Open research poster PDF <svg class="i" aria-hidden="true"><use href="#diag"/></svg>
+                </a>
+              </div>
+            </object>
+          </div>
+        </dialog>
+      </article>
+    </div>
+  </section>
+</main>
 
-    <section id="about" class="about" aria-labelledby="about-title">
-      <h2 id="about-title">About me</h2>
-      <!-- EDIT bio. Add a public email address or a résumé link below if desired. -->
-      <p>I’m Robert Antonyan, an engineering student at Case Western Reserve University. I use this portfolio to document the decisions behind each project, including the ideas I ruled out and what changed my mind.</p>
-    </section>
-  </main>
-  <footer class="footer wrap row">
-    <span class="tag">Engineering portfolio</span>
-    <a class="back" href="#top">Back to top <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
-  </footer>
+<!-- 06 / Contact -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="sectionhead"><h2>Contact</h2></div>
+    <p>Have an internship opportunity or a question about a project? I’d love to hear from you.</p>
+    <a class="email" href="mailto:rantonyan13@gmail.com">rantonyan13@gmail.com</a>
+    <div class="bottom">
+      <span>© Robert Antonyan</span>
+      <a href="#top">Back to top <svg class="i" aria-hidden="true"><use href="#down"/></svg></a>
+    </div>
+  </div>
+</footer>
 
-  <!-- Decorative cover drawings, kept separate from the project text. -->
-  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="study-1" viewBox="0 0 560 273" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true">
-      <defs>
-        <pattern id="shading" width="4" height="6" patternUnits="userSpaceOnUse"><path d="M1 0v6" opacity=".6" stroke-width=".7"/></pattern>
-        <g id="plate">
-          <path d="M-115 0V15A115 42 0 0 0 115 15V0" fill="#dde5dd"/>
-          <path d="M-115 0V15A115 42 0 0 0 115 15V0A115 42 0 0 1-115 0" fill="url(#shading)"/>
-          <path d="M-115 12A115 42 0 0 0 115 12" stroke-width=".7"/>
-          <ellipse rx="115" ry="42" fill="#e9ede6"/>
-          <ellipse rx="111" ry="40" stroke-width=".65"/>
-          <ellipse rx="92" ry="33.6" stroke-dasharray="11 3 2 3" opacity=".68" stroke-width=".7"/>
-          <ellipse cx="92" cy="0" rx="8.5" ry="3.25" fill="#a0b5ae"/>
-          <ellipse cx="65.05" cy="23.76" rx="8.5" ry="3.25" fill="#a0b5ae"/>
-          <ellipse cx="0" cy="33.6" rx="8.5" ry="3.25" fill="#a0b5ae"/>
-          <ellipse cx="-65.05" cy="23.76" rx="8.5" ry="3.25" fill="#a0b5ae"/>
-          <ellipse cx="-92" cy="0" rx="8.5" ry="3.25" fill="#a0b5ae"/>
-          <ellipse cx="-65.05" cy="-23.76" rx="8.5" ry="3.25" fill="#a0b5ae"/>
-          <ellipse cx="0" cy="-33.6" rx="8.5" ry="3.25" fill="#a0b5ae"/>
-          <ellipse cx="65.05" cy="-23.76" rx="8.5" ry="3.25" fill="#a0b5ae"/>
-          <path d="M-67 0V-23H67V0A67 24.5 0 0 1-67 0" fill="#e0e7df"/>
-          <path d="M-67 0V-23H67V0A67 24.5 0 0 1-67 0" fill="url(#shading)"/>
-          <path d="M-67-3A67 24.5 0 0 0 67-3"/>
-          <ellipse cy="-23" rx="67" ry="24.5" fill="#e9ede6"/>
-          <ellipse cy="-23" rx="63.5" ry="23" stroke-width=".7"/>
-          <ellipse cy="-23" rx="44" ry="16" fill="#c0d0c8"/>
-          <path d="M-42-18C-32-34 32-34 42-18" stroke-width=".75"/>
-          <ellipse cy="-23" rx="49.5" ry="18" stroke-width=".7"/>
-        </g>
-        <g id="screw">
-          <path d="M-5-5V32L0 34 5 32V-5Z" fill="#d0ddd5"/>
-          <path d="M-5 31 5 28M-5 28 5 25M-5 25 5 22M-5 22 5 19M-5 19 5 16M-5 16 5 13M-5 13 5 10M-5 10 5 7" stroke-width=".8"/>
-          <path d="M-11-7V1L-4 5 7 4 11 0V-8Z" fill="#d1ddd5"/>
-          <path d="M-4-3V5M7-4V4"/>
-          <path d="M-11-7-7-11 4-12 11-8 7-4-4-3Z" fill="#e9ede6"/>
-        </g>
-      </defs>
-      <g transform="translate(280 0)">
-        <path d="M-136 205H136M-136 96H136M-92 43V226M92 43V226M-157 257 157 148M-157 148 157 257" stroke-dasharray="12 4 2 4" stroke-width=".8" opacity=".72"/>
-        <use href="#plate" y="201"/>
-        <path d="M-92 91V196M92 91V196M65 114V220M-65 114V220M0 124V235" stroke-width=".85" stroke-dasharray="4 5"/>
-        <use href="#plate" y="92"/>
-        <path d="M0 8V269M-152 147 152 37M-152 37 152 147" stroke-width=".85" stroke-dasharray="14 3 2 3" opacity=".85"/>
-        <use href="#screw" x="-92" y="37"/><use href="#screw" x="92" y="37"/>
-        <path d="M104 121 153 86H192M82 220 155 196H193" stroke-width=".95"/>
-        <circle cx="104" cy="121" r="2.5" fill="currentColor"/><circle cx="82" cy="220" r="2.5" fill="currentColor"/>
-      </g>
-    </symbol>
-    <symbol id="study-2" viewBox="0 0 560 273" stroke="currentColor" fill="none" stroke-width="1.15" aria-hidden="true">
-      <defs>
-        <path id="foil" d="M0 0C-9-25 41-47 93-46C164-45 244-13 300 0C215-3 162 8 95 12C55 14 6 13 0 0Z"/>
-      </defs>
-      <g transform="translate(97 182) rotate(6)">
-        <g stroke-width=".85" stroke-dasharray="13 4 2 4" opacity=".8">
-          <path d="M-45 0H365M-28 25 198-186M270 43 389-178M128-154H438M0 41V-94"/>
-        </g>
-        <g fill="#f1e8da" fill-opacity=".48">
-          <use href="#foil" transform="translate(165 -153) scale(0.664)"/>
-          <use href="#foil" transform="translate(151.25 -140.25) scale(0.692)"/>
-          <use href="#foil" transform="translate(137.5 -127.5) scale(0.72)"/>
-          <use href="#foil" transform="translate(123.75 -114.75) scale(0.748)"/>
-          <use href="#foil" transform="translate(110 -102) scale(0.776)"/>
-          <use href="#foil" transform="translate(96.25 -89.25) scale(0.804)"/>
-          <use href="#foil" transform="translate(82.5 -76.5) scale(0.832)"/>
-          <use href="#foil" transform="translate(68.75 -63.75) scale(0.86)"/>
-          <use href="#foil" transform="translate(55 -51) scale(0.888)"/>
-          <use href="#foil" transform="translate(41.25 -38.25) scale(0.916)"/>
-          <use href="#foil" transform="translate(27.5 -25.5) scale(0.944)"/>
-          <use href="#foil" transform="translate(13.75 -12.75) scale(0.972)"/>
-        </g>
-        <g stroke-width=".85">
-          <path d="M0 0L165 -153"/>
-          <path d="M8 -24L170.3 -168.9"/>
-          <path d="M27 -35L182.9 -176.2"/>
-          <path d="M53 -42L200.2 -180.9"/>
-          <path d="M93 -46L226.8 -183.5"/>
-          <path d="M123 -44L246.7 -182.2"/>
-          <path d="M157 -38.5L269.2 -178.6"/>
-          <path d="M202 -28L299.1 -171.6"/>
-          <path d="M250 -13.8L331 -162.2"/>
-          <path d="M300 0L364.2 -153"/>
-          <path d="M95 12L228.1 -145"/>
-          <path d="M43 11.5L193.6 -145.4"/>
-        </g>
-        <use href="#foil" fill="#f1e8da" fill-opacity=".84" stroke-width="1.7"/>
-        <path d="M0 0H300M93-60V25" stroke-width=".85" stroke-dasharray="10 3 2 3"/>
-        <ellipse cx="42" cy="-13" rx="17" ry="15"/>
-        <ellipse cx="93" cy="-16" rx="20" ry="19"/>
-        <ellipse cx="146" cy="-14" rx="17" ry="15"/>
-        <ellipse cx="195" cy="-11" rx="12" ry="10"/>
-        <ellipse cx="231" cy="-8" rx="8" ry="6"/>
-        <g stroke-width=".9">
-          <path d="M0 20V49M300 9V49M0 41H300M-4 45 4 37M296 45 304 37"/>
-          <path d="M67-95 30-124H-5"/>
-          <circle cx="67" cy="-95" r="2.5" fill="currentColor"/>
-        </g>
-      </g>
-    </symbol>
-  </svg>
+<script>
+const select = s => document.querySelector(s);
+const header = select('#site-header');
+const menu = select('#menu');
+const nav = select('#nav');
 
-  <script>
-    // The page and all project disclosures also work with scripts disabled.
-    (() => {
-      const rotor = document.querySelector('#rotating');
-      const spin = document.querySelector('.spin');
-      const projects = [...document.querySelectorAll('.projects details')];
-      const expand = document.querySelector('#expand');
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
 
-      spin.hidden = false;
-      spin.addEventListener('click', () => {
-        const run = spin.getAttribute('data-active') !== 'true';
-        rotor.classList.add('on');
-        rotor.classList.toggle('paused', !run);
-        spin.setAttribute('data-active', String(run));
-        spin.querySelector('span').textContent = run ? 'Pause rotor' : 'Spin rotor';
-      });
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target)) setMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
 
-      const allOpen = () => projects.every(project => project.open);
-      function updateButton() {
-        const open = allOpen();
-        expand.querySelector('span').textContent = open ? 'Collapse all' : 'Expand all';
-        expand.querySelector('.vertical').style.display = open ? 'none' : '';
-      }
-      expand.hidden = projects.length < 2;
-      expand.addEventListener('click', () => {
-        const open = !allOpen();
-        projects.forEach(project => project.open = open);
-        updateButton();
-      });
-      projects.forEach(project => project.addEventListener('toggle', updateButton));
-      updateButton();
+function updateNav() {
+  header.classList.toggle('scrolled', window.scrollY > 8);
+  let active = '';
+  for (const item of nav.children) {
+    const target = select(item.hash);
+    if (target && target.getBoundingClientRect().top < 165) active = item.hash;
+  }
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+    active = '#contact';
+  }
+  for (const item of nav.children) {
+    if (item.hash === active) item.setAttribute('aria-current', 'location');
+    else item.removeAttribute('aria-current');
+  }
+}
 
-      // Include all five fields for every project in print and PDF copies.
-      let previous;
-      window.addEventListener('beforeprint', () => {
-        if (previous) return;
-        previous = projects.map(project => project.open);
-        projects.forEach(project => project.open = true);
-      });
-      window.addEventListener('afterprint', () => {
-        if (!previous) return;
-        projects.forEach((project, i) => project.open = previous[i]);
-        previous = null;
-      });
-    })();
-  </script>
+window.addEventListener('scroll', updateNav, { passive: true });
+window.addEventListener('resize', () => { setMenu(false); updateNav(); });
+updateNav();
+
+document.querySelectorAll('[data-open]').forEach(button => {
+  const dialog = document.getElementById(button.dataset.open);
+  if (!dialog) return;
+  button.addEventListener('click', () => {
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => {
+    const rect = dialog.getBoundingClientRect();
+    const outside = e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom;
+    if (e.target === dialog && outside) dialog.close();
+  });
+});
+</script>
 </body>
 </html>
